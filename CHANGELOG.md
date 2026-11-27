@@ -2,6 +2,10 @@
 
 One short line per change. This package is versioned separately from the plugins.
 
+## Unreleased
+
+* `bce-course-templates` and `bce-start-here`: modules have no pages unless Courses > Settings > General > Module pages is on (Courses 1.2.0).
+
 ## 0.4.0
 
 * `bce-notifications`: the "Mark notifications as read" interaction action, and the bell marking link-less notifications read on open.

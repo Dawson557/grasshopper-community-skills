@@ -39,6 +39,8 @@ Silent failures:
 
 `{course_id}` and `{module_id}` mean "the one in play": on a lesson, its course and its module. The same block works on Course, Module and Lesson templates.
 
+**Modules have no pages by default.** A Module Single template only renders when Courses > Settings > General > **Module pages** is on. Off, show modules inside the course template only; `{post_url}` on a module gives its course. Don't build a Module template or link to modules unless the setting is on.
+
 ## Navigation and progress
 
 | Tag | Use |

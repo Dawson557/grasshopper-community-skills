@@ -84,7 +84,7 @@ Four things break if you build the content into a Bricks page, and three of them
 
 ## 2. Build the template with the Post Content element
 
-On a Lesson (or Course, or Module) Single template, render the body with Bricks' native **Post Content** element.
+On a Lesson (or Course, or Module) Single template, render the body with Bricks' native **Post Content** element. Module templates only exist when Courses > Settings > General > **Module pages** is on (off by default).
 
 **Do not use a Text element bound to `{post_content}`.** Drip redaction runs on the `the_content` filter. Post Content passes through it; a raw tag binding does not, and a locked lesson will leak its body.
 
