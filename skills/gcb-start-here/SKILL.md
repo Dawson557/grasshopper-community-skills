@@ -3,7 +3,7 @@ name: gcb-start-here
 description: "Use when doing any Bricks work on a WordPress site running the Grasshopper Community Builder plugins: courses, lessons, modules, curriculum, events, RSVPs, groups, members, member dashboards, community, paywalls, members-only or restricted content, drip or locked lessons, notifications, comments and reactions, certificates. Load before the first write. Routes to the matching gcb- skill, states the one rule (content lives in posts; templates decide how it looks), and carries the full build guide."
 ---
 
-<!-- Generated from Grasshopper Community Builder 1.1.0 includes/AI/start-here.md by bin/sync-start-here. Edit that file, not this one. -->
+<!-- Generated from Grasshopper Community Builder 2.0.0 includes/AI/start-here.md by bin/sync-start-here. Edit that file, not this one. -->
 
 # Building with the Grasshopper Community Builder suite
 
@@ -24,7 +24,7 @@ Look at the skills available to you. Do **not** call a site ability to check thi
 
 **If either is missing, stop and tell the user before building anything.** Say roughly this:
 
-> I can reach your site, but [the Bricks skills / the Grasshopper Community Builder skills / neither skills package] [is / are] installed in this client. Without them I'd be guessing, and Bricks templates fail in ways that look fine in a response and broken on the page. To install them: go to **Grasshopper Community Builder → Settings → AI** in wp-admin, copy the install prompt, and paste it into this chat. It installs both packages. You may need to restart this client or start a new chat afterwards for them to load.
+> I can reach your site, but [the Bricks skills / the Grasshopper Community Builder skills / neither skills package] [is / are] installed in this client. Without them I'd be guessing, and Bricks templates fail in ways that look fine in a response and broken on the page. To install them: go to **Grasshopper → Settings → AI** in wp-admin, copy the install prompt, and paste it into this chat. It installs both packages. You may need to restart this client or start a new chat afterwards for them to load.
 
 If the user would rather proceed without them, keep going with this document and call `bricks/start-here` for general Bricks routing. It is a fallback, not a substitute — say so, and keep the scope small.
 
@@ -112,7 +112,7 @@ Bricks' `bricks/update-element-conditions` ability validates against an allow-li
 Two things to know:
 
 * Call **`gcb/list-display-conditions`** first. It returns which of these keys exist on this site, their operators and their allowed values. A condition belonging to a deactivated module is not accepted, and this is how you find that out before the write fails.
-* If the write is refused as an unknown key, the site owner has switched off **"Let AI write this plugin family's display conditions"** at **Settings → Grasshopper Community Builder → AI**. Tell them that, rather than working around it.
+* If the write is refused as an unknown key, the site owner has switched off **"Let AI write this plugin family's display conditions"** at **Grasshopper → Settings → AI**. Tell them that, rather than working around it.
 
 `gcb_in_group` takes an **array of numeric group IDs**. Get them from `gcb/list-groups`; never guess.
 
@@ -274,7 +274,7 @@ With the Comments module on, use the **Comments** element (`gcb-comments`). Do n
 
 * It arrives as a working thread of ordinary child elements. Restyle or delete them; keep their `data-gcb-comment-*` attributes, which the script relies on.
 * Replies are one flat **Threaded** loop. Indent the looped item with `margin-inline-start: calc(var(--gcb-depth) * 2rem);`, never a loop per level.
-* Reactions show in one of three modes set on the element (All, Primary + picker, Just picker). The reactions themselves are managed by the site owner on **Grasshopper Community Builder › Comment Settings**; no ability writes them. `gcb/comment-settings` reads them.
+* Reactions show in one of three modes set on the element (All, Primary + picker, Just picker). The reactions themselves are managed by the site owner on **Grasshopper › Comment Settings**; no ability writes them. `gcb/comment-settings` reads them.
 * Who may comment, moderation, threading depth and paging come from Settings › Discussion. Don't rebuild them with conditions.
 
 Load `gcb-comments` for the loops, tags and conditions.
@@ -321,7 +321,7 @@ Always read before you write. `get-course-structure` returns current positions; 
 
 **Bricks' `postTypes` global setting gates the builder only.** It does not control whether a template renders for a post type. Adding a CPT there will not fix a rendering problem, and removing one will not cause it.
 
-**Abilities can be switched off.** Everything in section 6 has an individual toggle at **Settings → Grasshopper Community Builder → AI**, plus a master switch. If a call comes back saying the ability is switched off for this site, that is a deliberate choice by the site owner — report it, name the screen, and do not look for another route to the same write.
+**Abilities can be switched off.** Everything in section 6 has an individual toggle at **Grasshopper → Settings → AI**, plus a master switch. If a call comes back saying the ability is switched off for this site, that is a deliberate choice by the site owner — report it, name the screen, and do not look for another route to the same write.
 
 ---
 
