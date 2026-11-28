@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Agent skills for the Grasshopper Community Builder plugin suite.",
-    "version": "0.4.0"
+    "version": "1.0.0"
   },
   "plugins": [
     {

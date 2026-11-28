@@ -175,7 +175,7 @@ export const validatePackage = ({ root = scriptRoot } = {}) => {
 			const relativeMarkdownPath = path.relative(root, markdownPath).replaceAll('\\', '/')
 			const markdown = fs.readFileSync(markdownPath, 'utf8')
 
-			for (const [, name] of markdown.matchAll(/`((?:bce|bricks)-[a-z0-9]+(?:-[a-z0-9]+)*)`/g)) {
+			for (const [, name] of markdown.matchAll(/`((?:gcb|bricks)-[a-z0-9]+(?:-[a-z0-9]+)*)`/g)) {
 				if (!known.has(name) && !NOT_SKILLS.has(name)) {
 					fail(`${relativeMarkdownPath} references unknown skill ${name}`)
 				}

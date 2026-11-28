@@ -8,7 +8,7 @@ The plugins expose abilities an AI client can call over MCP. These skills are th
 
 - Bricks 2.4 or newer, with its abilities switched on under **Bricks → AI**
 - The MCP Adapter plugin, active
-- Grasshopper Community Builder (core) 0.12.1 or newer
+- Grasshopper Community Builder (core) 2.0.0 or newer
 - **The Bricks skills** from https://github.com/codeerhq/bricks-skills. These skills build on them and don't repeat them
 - An MCP client that can load skills
 
