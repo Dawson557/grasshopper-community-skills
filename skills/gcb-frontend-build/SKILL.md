@@ -1,9 +1,9 @@
 ---
-name: bce-frontend-build
-description: "Use before building, redesigning or restyling any front-facing Bricks surface on a site running the Bricks Community plugins: a page, section, hero, header, footer, archive, single template, course page, lesson template, event page, group page, member dashboard or component. Three defaults: author in HTML/CSS and import instead of hand-writing element JSON, bind to query loops and dynamic data instead of static content, and verify the rendered frontend logged in and logged out before reporting done. Applies to any request phrased as build, create, redesign, restyle, lay out, or make a page or template look better."
+name: gcb-frontend-build
+description: "Use before building, redesigning or restyling any front-facing Bricks surface on a site running the Grasshopper Community Builder plugins: a page, section, hero, header, footer, archive, single template, course page, lesson template, event page, group page, member dashboard or component. Three defaults: author in HTML/CSS and import instead of hand-writing element JSON, bind to query loops and dynamic data instead of static content, and verify the rendered frontend logged in and logged out before reporting done. Applies to any request phrased as build, create, redesign, restyle, lay out, or make a page or template look better."
 ---
 
-# Bricks Community: building front-facing pages
+# Grasshopper Community Builder: building front-facing pages
 
 Left alone, Bricks builds come out plain, statically wired and unchecked. These three rules are the defaults. Departing from one needs a stated reason.
 
@@ -35,13 +35,13 @@ Never ship:
 - a title, excerpt or image typed in instead of `{post_title}`, `{post_excerpt}`, `{featured_image}`;
 - counts ("12 lessons") typed as numbers;
 - previous/next links pointing at a fixed URL;
-- lesson or course copy in a Bricks element. It belongs in the post body (load `bce-course-templates`).
+- lesson or course copy in a Bricks element. It belongs in the post body (load `gcb-course-templates`).
 
 Loop mechanics: load `bricks-query-loops`. The two that break most builds:
 1. The element with `hasLoop: true` **is** the repeating cell. Grid CSS goes on a non-looping parent.
 2. Discover query types with `bricks/list-query-loop-types`. Don't invent provider keys.
 
-Tags and scope: load `bricks-dynamic-data`, and confirm this site's tags with `bricks/list-dynamic-data-tags`. The suite's own loops and tags are in the matching `bce-` skill.
+Tags and scope: load `bricks-dynamic-data`, and confirm this site's tags with `bricks/list-dynamic-data-tags`. The suite's own loops and tags are in the matching `gcb-` skill.
 
 ## 3. Verify the rendered frontend
 

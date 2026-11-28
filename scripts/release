@@ -8,7 +8,7 @@
 
 set -eu
 
-REPO_SLUG="Dawson557/bricks-community-skills"
+REPO_SLUG="Dawson557/grasshopper-community-skills"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
 DRY_RUN=false
@@ -71,27 +71,27 @@ if [ -z "$(printf '%s' "$NOTES" | tr -d '[:space:]')" ]; then
 fi
 
 # Git on Windows does not record the executable bit by itself.
-for script in bce-skills-upgrade bce-skills-update-check semver-compare release; do
+for script in gcb-skills-upgrade gcb-skills-update-check semver-compare release; do
 	if [ "$(git ls-files -s "scripts/$script" | cut -c1-6)" != "100755" ]; then
 		refuse "scripts/$script is not executable in git; run: git update-index --chmod=+x scripts/$script && git commit"
 	fi
 done
 
-run git tag -a "$TAG" -m "Bricks Community Skills $TAG"
+run git tag -a "$TAG" -m "Grasshopper Community Skills $TAG"
 run git push origin main "$TAG"
 
-DIST="${TMPDIR:-/tmp}/bce-skills-$TAG"
+DIST="${TMPDIR:-/tmp}/gcb-skills-$TAG"
 run rm -rf "$DIST"
 run mkdir -p "$DIST"
 
 ASSETS=""
-for dir in skills/bce-*; do
+for dir in skills/gcb-*; do
 	name="$(basename "$dir")"
 	run git archive --format=zip --prefix="$name/" -o "$DIST/$name.zip" "$TAG:skills/$name"
 	ASSETS="$ASSETS $DIST/$name.zip"
 done
-run git archive --format=zip --prefix="bricks-community-skills/" -o "$DIST/bricks-community-skills-$TAG.zip" "$TAG"
-ASSETS="$ASSETS $DIST/bricks-community-skills-$TAG.zip"
+run git archive --format=zip --prefix="grasshopper-community-skills/" -o "$DIST/grasshopper-community-skills-$TAG.zip" "$TAG"
+ASSETS="$ASSETS $DIST/grasshopper-community-skills-$TAG.zip"
 
 NOTES_FILE="$DIST/notes.md"
 if [ "$DRY_RUN" = true ]; then
@@ -101,7 +101,7 @@ else
 	printf '%s\n' "$NOTES" > "$NOTES_FILE"
 fi
 # shellcheck disable=SC2086 # ASSETS is a space-separated list of paths without spaces.
-run gh release create "$TAG" --repo "$REPO_SLUG" --verify-tag --title "Bricks Community Skills $TAG" --notes-file "$NOTES_FILE" $ASSETS
+run gh release create "$TAG" --repo "$REPO_SLUG" --verify-tag --title "Grasshopper Community Skills $TAG" --notes-file "$NOTES_FILE" $ASSETS
 
 if [ "$DRY_RUN" = true ]; then
 	say "Dry run: nothing was tagged, pushed or released."

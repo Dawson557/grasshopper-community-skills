@@ -1,9 +1,9 @@
 ---
-name: bce-event-templates
-description: "Use when building an event page, event single template, events list or calendar-style listing, RSVP or cancel button, waitlist, attendee list, spots-left or sold-out badge, ticket or pass buttons, a festival or conference agenda, recurring event dates or a cancelled badge on a site running Bricks Community Events. Covers the event dynamic tags and meta keys, Event Attendees, Event Waitlist, Event Tickets and My Tickets loops, collections, recurring series, the RSVP and Cancel RSVP form actions, and what must never be shown publicly."
+name: gcb-event-templates
+description: "Use when building an event page, event single template, events list or calendar-style listing, RSVP or cancel button, waitlist, attendee list, spots-left or sold-out badge, ticket or pass buttons, a festival or conference agenda, recurring event dates or a cancelled badge on a site running Grasshopper Community Events. Covers the event dynamic tags and meta keys, Event Attendees, Event Waitlist, Event Tickets and My Tickets loops, collections, recurring series, the RSVP and Cancel RSVP form actions, and what must never be shown publicly."
 ---
 
-# Bricks Community: event templates
+# Grasshopper Community Builder: event templates
 
 **Requires:** the Events add-on. Confirm tags with `bricks/list-dynamic-data-tags`. There's no pre-built event page or calendar: build them from loops and tags. Event body text goes in the Event post, not the template.
 
@@ -24,13 +24,13 @@ Bricks → Templates, type Single, condition Post Type: Event.
 | `{event_user_status}` `{event_user_is_confirmed}` `{event_user_is_waitlisted}` `{event_user_waitlist_position}` | The viewer |
 | `{event_is_ticketed}` `{event_tickets_on_sale}` `{event_tickets_from_price}` `{event_ticket_url}` | Paid tickets (see Tickets below) |
 
-An **events list** is a Posts loop over post type Event. Meta keys for ordering or filtering: `_bce_events_start`, `_bce_events_end`, `_bce_events_format`, `_bce_events_capacity`, `_bce_events_cancelled`, `_bce_events_series`.
+An **events list** is a Posts loop over post type Event. Meta keys for ordering or filtering: `_gcb_events_start`, `_gcb_events_end`, `_gcb_events_format`, `_gcb_events_capacity`, `_gcb_events_cancelled`, `_gcb_events_series`.
 
 ## Recurring events
 
 A recurring event is a series of ordinary events, one per date, in one collection; each date has its own RSVPs. Tags: `{event_is_recurring}`, `{event_recurrence}` ("Every week on Tuesday, until …"), `{event_series_position}` / `{event_series_count}` ("Session 3 of 6"), `{event_series_is_next}`, `{event_series_next_url}` / `{event_series_next_start}`, `{event_series_id}`.
 
-- **All dates of this series:** Posts loop, post type Event, meta query `_bce_events_series` = `{event_series_id}`, order by meta `_bce_events_start`.
+- **All dates of this series:** Posts loop, post type Event, meta query `_gcb_events_series` = `{event_series_id}`, order by meta `_gcb_events_start`.
 - **Events list showing only each series' next date:** keep the query; on the card, a condition with two OR groups: `{event_is_recurring}` empty, or `{event_series_is_next}` not empty.
 
 ## RSVP block (Bricks Form actions)
@@ -44,7 +44,7 @@ A recurring event is a series of ordinary events, one per date, in one collectio
 
 ## Tickets
 
-Tickets are store products (WooCommerce or SureCart, through Bricks Community Commerce) linked to an event or collection in its Event settings. A ticketed event refuses free RSVPs.
+Tickets are store products (WooCommerce or SureCart, through Grasshopper Community Commerce) linked to an event or collection in its Event settings. A ticketed event refuses free RSVPs.
 
 - Show the RSVP form when `{event_is_ticketed}` is empty, buy buttons when it isn't. `{event_ticket_url}` links the first ticket on sale; `{event_tickets_from_price}` is "from $25".
 - Several tickets: an **Event Tickets** loop (On sale only, if wanted) with `{ticket_name}` `{ticket_price}` `{ticket_remaining}` `{ticket_is_sold_out}` `{ticket_is_on_sale}` `{ticket_sales_end}` `{ticket_buy_url}`.
@@ -53,7 +53,7 @@ Tickets are store products (WooCommerce or SureCart, through Bricks Community Co
 
 ## Collections and hosts
 
-A collection (`bce_event_collection`: a festival, conference, retreat) groups events (sessions); every `{event_*}` tag works on it. Sessions: Posts loop, post type Event, Child of `{post_id}` (or `{event_collection_id}` on a session). Agenda by day: an **Event Collection Days** loop, then a Posts loop with two DATETIME meta clauses on `_bce_events_start` (`>=` `{collection_day_from}`, `<=` `{collection_day_to}`). On a session, `{event_requires_collection}` and `{event_user_pass_includes}` decide whether to show the RSVP form. Speakers: an **Event Hosts** loop with `{wp_user_*}` tags.
+A collection (`gcb_event_collection`: a festival, conference, retreat) groups events (sessions); every `{event_*}` tag works on it. Sessions: Posts loop, post type Event, Child of `{post_id}` (or `{event_collection_id}` on a session). Agenda by day: an **Event Collection Days** loop, then a Posts loop with two DATETIME meta clauses on `_gcb_events_start` (`>=` `{collection_day_from}`, `<=` `{collection_day_to}`). On a session, `{event_requires_collection}` and `{event_user_pass_includes}` decide whether to show the RSVP form. Speakers: an **Event Hosts** loop with `{wp_user_*}` tags.
 
 ## Attendee loops
 
@@ -67,10 +67,10 @@ Tags inside: `{attendee_name}` `{attendee_avatar}` `{attendee_status}` `{attende
 - **Ticket tags go only on the attendee's own view** (account page, "my tickets", the event page they're viewing). **Never put them inside an attendee or waitlist loop**: a ticket is a bearer secret for its holder alone.
 - Staff check people in from wp-admin (the door view and its scanner); don't build a front-end check-in page.
 
-**These loops aren't restricted.** Never put `{attendee_email}` or `{attendee_user_id}` on a public template. Gate the whole list with `bce_has_access` or a login condition when names shouldn't be public.
+**These loops aren't restricted.** Never put `{attendee_email}` or `{attendee_user_id}` on a public template. Gate the whole list with `gcb_has_access` or a login condition when names shouldn't be public.
 
 ## Members-only events
 
-Lock with Content Locking (load `bce-content-locking`). A locked event refuses RSVPs from people without access. Its offer can use `{event_start}` and `{event_spots_remaining}`.
+Lock with Content Locking (load `gcb-content-locking`). A locked event refuses RSVPs from people without access. Its offer can use `{event_start}` and `{event_spots_remaining}`.
 
 Docs: https://grasshopperweb.agency/lessons/events-event-template/ · https://grasshopperweb.agency/lessons/events-rsvp-forms/

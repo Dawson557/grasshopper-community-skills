@@ -1,32 +1,32 @@
 {
-  "name": "bricks-community-skills",
+  "name": "grasshopper-community-skills",
   "owner": {
     "name": "Grasshopper Web Agency",
     "url": "https://grasshopperweb.agency"
   },
   "metadata": {
-    "description": "Agent skills for the Bricks Community plugin suite.",
+    "description": "Agent skills for the Grasshopper Community Builder plugin suite.",
     "version": "0.4.0"
   },
   "plugins": [
     {
-      "name": "bricks-community",
-      "description": "Skills for building Bricks templates on sites running the Bricks Community plugins: courses, modules and lessons, drip, content locking, events, groups, notifications, comments and certificates.",
+      "name": "grasshopper-community",
+      "description": "Skills for building Bricks templates on sites running the Grasshopper Community Builder plugins: courses, modules and lessons, drip, content locking, events, groups, notifications, comments and certificates.",
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/bce-start-here",
-        "./skills/bce-frontend-build",
-        "./skills/bce-course-templates",
-        "./skills/bce-course-structure",
-        "./skills/bce-content-locking",
-        "./skills/bce-event-templates",
-        "./skills/bce-group-surfaces",
-        "./skills/bce-notifications",
-        "./skills/bce-certificates",
-        "./skills/bce-comments",
-        "./skills/bce-member-profile",
-        "./skills/bce-skills-update"
+        "./skills/gcb-start-here",
+        "./skills/gcb-frontend-build",
+        "./skills/gcb-course-templates",
+        "./skills/gcb-course-structure",
+        "./skills/gcb-content-locking",
+        "./skills/gcb-event-templates",
+        "./skills/gcb-group-surfaces",
+        "./skills/gcb-notifications",
+        "./skills/gcb-certificates",
+        "./skills/gcb-comments",
+        "./skills/gcb-member-profile",
+        "./skills/gcb-skills-update"
       ]
     }
   ]

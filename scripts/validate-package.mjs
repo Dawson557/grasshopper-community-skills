@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Validates the Bricks Community skills package. Adapted from
+// Validates the Grasshopper Community Builder skills package. Adapted from
 // codeerhq/bricks-skills scripts/validate-package.mjs (GPL-2.0-or-later).
 //
 // Usage: node scripts/validate-package.mjs [--root <path>]
@@ -28,12 +28,12 @@ export const BRICKS_SKILLS = [
 	'bricks-templates-conditions', 'bricks-woocommerce',
 ]
 
-// Backticked `bce-*` / `bricks-*` identifiers that are not skills.
+// Backticked `gcb-*` / `bricks-*` identifiers that are not skills.
 const NOT_SKILLS = new Set([
-	'bce-notifications-panel', // a removed Bricks element, named so agents stop looking for it
-	'bce-notification-preferences', // a Bricks element, not a skill
-	'bce-skills-upgrade', 'bce-skills-update-check', // scripts in this package
-	'bricks-community-skills', 'bricks-skills', // repository and marketplace names
+	'gcb-notifications-panel', // a removed Bricks element, named so agents stop looking for it
+	'gcb-notification-preferences', // a Bricks element, not a skill
+	'gcb-skills-upgrade', 'gcb-skills-update-check', // scripts in this package
+	'grasshopper-community-skills', 'bricks-skills', // repository and marketplace names
 	'bricks-ai', 'bricks-settings-page',
 ])
 
@@ -152,8 +152,8 @@ export const validatePackage = ({ root = scriptRoot } = {}) => {
 			fail(`skills/${directory} has no SKILL.md`)
 			continue
 		}
-		if (!/^bce-[a-z0-9-]+$/.test(directory)) {
-			fail(`skills/${directory} does not use the bce- prefix`)
+		if (!/^gcb-[a-z0-9-]+$/.test(directory)) {
+			fail(`skills/${directory} does not use the gcb- prefix`)
 		}
 
 		const contents = fs.readFileSync(skillPath, 'utf8')
@@ -201,7 +201,7 @@ export const validatePackage = ({ root = scriptRoot } = {}) => {
 	}
 
 	if (fs.existsSync(path.join(root, 'README.md'))) {
-		const readmeSkills = [...read('README.md').matchAll(/^\| \*\*(bce-[^*]+)\*\* \|/gm)].map((match) => match[1]).sort()
+		const readmeSkills = [...read('README.md').matchAll(/^\| \*\*(gcb-[^*]+)\*\* \|/gm)].map((match) => match[1]).sort()
 		if (JSON.stringify(readmeSkills) !== JSON.stringify(skillDirectories)) {
 			fail('README skill table does not match skills/ directories')
 		}

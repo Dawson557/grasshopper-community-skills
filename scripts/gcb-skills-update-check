@@ -1,17 +1,17 @@
 #!/usr/bin/env sh
-# Check whether a newer Bricks Community skills release is available.
+# Check whether a newer Grasshopper Community Builder skills release is available.
 
 set -eu
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-ROOT="${BCE_SKILLS_DIR:-$(cd "$SCRIPT_DIR/.." && pwd)}"
-STATE_DIR="${BCE_SKILLS_STATE_DIR:-$HOME/.bce-skills}"
+ROOT="${GCB_SKILLS_DIR:-$(cd "$SCRIPT_DIR/.." && pwd)}"
+STATE_DIR="${GCB_SKILLS_STATE_DIR:-$HOME/.gcb-skills}"
 CACHE_FILE="$STATE_DIR/last-update-check"
 MARKER_FILE="$STATE_DIR/just-updated-from"
 VERSION_FILE="$ROOT/VERSION"
 SEMVER_COMPARE="$SCRIPT_DIR/semver-compare"
 RELEASE_PARSER="$SCRIPT_DIR/parse-release-response.mjs"
-RELEASES_API_URL="${BCE_SKILLS_RELEASES_API_URL:-https://api.github.com/repos/Dawson557/bricks-community-skills/releases?per_page=20}"
+RELEASES_API_URL="${GCB_SKILLS_RELEASES_API_URL:-https://api.github.com/repos/Dawson557/grasshopper-community-skills/releases?per_page=20}"
 
 normalize_version() {
 	version="$1"
@@ -28,7 +28,7 @@ latest_release_tag() {
 }
 
 if [ "$#" -gt 1 ] || { [ "$#" -eq 1 ] && [ "$1" != "--force" ]; }; then
-	echo "usage: bce-skills-update-check [--force]" >&2
+	echo "usage: gcb-skills-update-check [--force]" >&2
 	exit 2
 fi
 
@@ -36,7 +36,7 @@ if [ "$#" -eq 1 ]; then
 	rm -f "$CACHE_FILE"
 fi
 
-if [ "${BCE_SKILLS_UPDATE_CHECK:-true}" = "false" ]; then
+if [ "${GCB_SKILLS_UPDATE_CHECK:-true}" = "false" ]; then
 	exit 0
 fi
 
@@ -49,7 +49,7 @@ if [ -z "$LOCAL" ]; then
 	exit 0
 fi
 if ! sh "$SEMVER_COMPARE" "$LOCAL" "$LOCAL" >/dev/null 2>&1; then
-	echo "BCE_SKILLS_UPDATE_CHECK_FAILED $LOCAL"
+	echo "GCB_SKILLS_UPDATE_CHECK_FAILED $LOCAL"
 	exit 0
 fi
 
@@ -59,7 +59,7 @@ if [ -f "$MARKER_FILE" ]; then
 	OLD="$(sed -n '1p' "$MARKER_FILE" 2>/dev/null | tr -d '[:space:]' || true)"
 	rm -f "$MARKER_FILE"
 	if [ -n "$OLD" ]; then
-		echo "BCE_SKILLS_JUST_UPDATED $OLD $LOCAL"
+		echo "GCB_SKILLS_JUST_UPDATED $OLD $LOCAL"
 	fi
 fi
 
@@ -67,14 +67,14 @@ if [ -f "$CACHE_FILE" ]; then
 	CACHED="$(cat "$CACHE_FILE" 2>/dev/null || true)"
 	case "$CACHED" in
 		UP_TO_DATE*) CACHE_TTL=60 ;;
-		BCE_SKILLS_UPDATE_AVAILABLE*) CACHE_TTL=720 ;;
+		GCB_SKILLS_UPDATE_AVAILABLE*) CACHE_TTL=720 ;;
 		*) CACHE_TTL=0 ;;
 	esac
 
 	if [ "$CACHE_TTL" -gt 0 ] && [ -z "$(find "$CACHE_FILE" -mmin +"$CACHE_TTL" 2>/dev/null || true)" ]; then
 		case "$CACHED" in
 			UP_TO_DATE\ "$LOCAL"\ *) exit 0 ;;
-			BCE_SKILLS_UPDATE_AVAILABLE\ "$LOCAL"\ *) echo "$CACHED"; exit 0 ;;
+			GCB_SKILLS_UPDATE_AVAILABLE\ "$LOCAL"\ *) echo "$CACHED"; exit 0 ;;
 		esac
 	fi
 fi
@@ -87,14 +87,14 @@ else
 		echo "UP_TO_DATE $LOCAL none" > "$CACHE_FILE"
 		exit 0
 	fi
-	echo "BCE_SKILLS_UPDATE_CHECK_FAILED $LOCAL"
+	echo "GCB_SKILLS_UPDATE_CHECK_FAILED $LOCAL"
 	exit 0
 fi
 REMOTE_TAG="$(printf '%s' "$REMOTE_TAG" | tr -d '[:space:]')"
 
 case "$REMOTE_TAG" in
 	""|*[!0-9A-Za-z._+-]*)
-		echo "BCE_SKILLS_UPDATE_CHECK_FAILED $LOCAL"
+		echo "GCB_SKILLS_UPDATE_CHECK_FAILED $LOCAL"
 		exit 0
 		;;
 esac
@@ -102,7 +102,7 @@ esac
 REMOTE="$(normalize_version "$REMOTE_TAG")"
 
 if ! ORDER="$(sh "$SEMVER_COMPARE" "$REMOTE" "$LOCAL" 2>/dev/null)"; then
-	echo "BCE_SKILLS_UPDATE_CHECK_FAILED $LOCAL"
+	echo "GCB_SKILLS_UPDATE_CHECK_FAILED $LOCAL"
 	exit 0
 fi
 
@@ -111,5 +111,5 @@ if [ "$ORDER" -le 0 ]; then
 	exit 0
 fi
 
-echo "BCE_SKILLS_UPDATE_AVAILABLE $LOCAL $REMOTE $REMOTE_TAG" > "$CACHE_FILE"
-echo "BCE_SKILLS_UPDATE_AVAILABLE $LOCAL $REMOTE $REMOTE_TAG"
+echo "GCB_SKILLS_UPDATE_AVAILABLE $LOCAL $REMOTE $REMOTE_TAG" > "$CACHE_FILE"
+echo "GCB_SKILLS_UPDATE_AVAILABLE $LOCAL $REMOTE $REMOTE_TAG"

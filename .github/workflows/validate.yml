@@ -20,4 +20,4 @@ jobs:
       - name: Check script syntax
         run: |
           find . -path ./.git -prune -o -type f -name '*.mjs' -exec node --check {} \;
-          sh -n scripts/bce-skills-upgrade scripts/bce-skills-update-check scripts/semver-compare scripts/release
+          sh -n scripts/gcb-skills-upgrade scripts/gcb-skills-update-check scripts/semver-compare scripts/release
