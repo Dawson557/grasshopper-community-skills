@@ -2,9 +2,12 @@
 
 One short line per change. This package is versioned separately from the plugins.
 
-## Unreleased
+## 1.1.0
 
-* `gcb-member-profile`: the **User Profiles** module (was Profile Photos) and its **Update account details** form action for name, email and password (core 2.0.2).
+* `gcb-member-profile`: the **User Profiles** module (was Profile Photos) and its **Update account details** form action for name, email and password (core 2.1.0).
+* `gcb-course-templates`: course teachers (the Course Teachers loop, `{course_teacher_ids}`, `gcb_is_course_teacher`) (Courses 2.1.0).
+* `gcb-comments`, `gcb-event-templates` and `gcb-start-here`: teacher and host badges (`{gcb_comment_author_badge}`, `gcb_comment_author_has_badge`, `gcb/set-comment-badge`), and their delete rights and notifications (core, Courses and Events 2.1.0).
+* `gcb-event-templates` and `gcb-start-here`: front-end check-in is the **Event Check-in** element (Events 2.1.0).
 
 ## 1.0.1
 
