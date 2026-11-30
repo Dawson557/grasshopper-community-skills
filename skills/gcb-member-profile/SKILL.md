@@ -23,8 +23,9 @@ Owners turn these on to keep members out of the backend. Build the profile page 
 
 All of these submit through `admin-ajax.php`, `admin-post.php` or the page itself, which neither block touches:
 
+- **Name, display name, email, password** (core 2.0.2+): the **Update account details (Grasshopper's Community Builder)** form action, not a custom handler. Map each field's ID (*First name*, *Last name*, *Display name*, *Email*, *New password*, *Current password*); an empty mapping leaves that detail alone. It only ever edits the submitter. A new email or password needs the *Current password* field (5 wrong tries per 15 minutes). Prefill with `{wp_user_first_name}`, `{wp_user_last_name}`, `{wp_user_display_name}`, `{wp_user_email}`. Build **two forms**: name/email (keeps its values after saving) and password (new password + Bricks' *Mark as confirmation password* field + current password; emptied after saving). Members who sign in with Google may need a Lost password form to set a password first.
 - **Meta Box User Profile** (`mb_user_profile_info`, or its Bricks Profile Form element) or an **ACF** front-end form, if the site has one. Check the active plugins first. These already scope edits to the current user.
-- **A Bricks form with a custom action.** Bricks has **no built-in "update user" action**; `update-post` edits posts, not users. Add a handler in the child theme (`bricks-custom-code`) on `bricks/form/custom_action`:
+- **A Bricks form with a custom action**, for user fields the actions above don't cover (bio, phone, other meta). Bricks has **no built-in "update user" action**; `update-post` edits posts, not users. Add a handler in the child theme (`bricks-custom-code`) on `bricks/form/custom_action`:
   - Return early unless `$form->get_id()` is this form's element ID. The hook fires for every form with the Custom action.
   - The user is always `get_current_user_id()`. Never take a user ID from the submission.
   - Allowlist the keys you write. Never write `role`, capabilities, `user_login`, or any `gcb_` key. Group membership and access grants are the plugin's own tables and actions, not user meta.

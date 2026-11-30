@@ -2,6 +2,10 @@
 
 One short line per change. This package is versioned separately from the plugins.
 
+## Unreleased
+
+* `gcb-member-profile`: the **Update account details** form action for name, email and password (core 2.0.2).
+
 ## 1.0.1
 
 * The name is written Grasshopper's Community Skills.
