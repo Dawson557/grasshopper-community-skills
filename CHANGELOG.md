@@ -2,6 +2,11 @@
 
 One short line per change. This package is versioned separately from the plugins.
 
+## 1.0.1
+
+* `gcb-certificates` and `gcb-start-here`: `gcb/set-certificate-defaults` (per-post-type default templates), the template order, and certificates issuing in the course's or event's language (core 2.0.1).
+* `gcb-certificates`: the verification page per language (Polylang twins of the Certificate Verification template).
+
 ## 1.0.0
 
 * Breaking: the package is now Grasshopper's Community Skills (`grasshopper-community-skills`) for Grasshopper's Community Builder 2.0.0. Every skill is `gcb-*` (`gcb-start-here`, `gcb-course-templates`, …), the tags are `{gcb_*}`, the abilities `gcb/*`, the install path `~/.bricks/skills/grasshopper-community-skills` and the scripts `gcb-skills-update-check` and `gcb-skills-upgrade`. Delete the old `bce-*` skill folders and install this package; `bce-skills` 0.5.0 says the same.

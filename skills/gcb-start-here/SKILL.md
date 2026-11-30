@@ -1,9 +1,9 @@
 ---
 name: gcb-start-here
-description: "Use when doing any Bricks work on a WordPress site running the Grasshopper's Community Builder plugins: courses, lessons, modules, curriculum, events, RSVPs, groups, members, member dashboards, community, paywalls, members-only or restricted content, drip or locked lessons, notifications, comments and reactions, certificates. Load before the first write. Routes to the matching gcb- skill, states the one rule (content lives in posts; templates decide how it looks), and carries the full build guide."
+description: "Use when doing any Bricks work on a WordPress site running the Grasshopper Community Builder plugins: courses, lessons, modules, curriculum, events, RSVPs, groups, members, member dashboards, community, paywalls, members-only or restricted content, drip or locked lessons, notifications, comments and reactions, certificates. Load before the first write. Routes to the matching gcb- skill, states the one rule (content lives in posts; templates decide how it looks), and carries the full build guide."
 ---
 
-<!-- Generated from Grasshopper's Community Builder 2.0.0 includes/AI/start-here.md by bin/sync-start-here. Edit that file, not this one. -->
+<!-- Generated from Grasshopper Community Builder 2.0.1 includes/AI/start-here.md by bin/sync-start-here. Edit that file, not this one. -->
 
 # Building with the Grasshopper's Community Builder suite
 
@@ -299,6 +299,7 @@ A generic post-writing ability can usually set `parent` and `menu_order` directl
 | Which group owns a post | `gcb/set-post-owner-group`, `gcb/group-content-settings` |
 | How an event is doing, and who signed up (read only) | `gcb/get-event-attendance` / `gcb/list-event-attendees` |
 | Switch a course's or event's certificate on, set its hours | `gcb/get-certificate-settings` / `gcb/set-certificate-settings` |
+| Choose default certificate templates (site-wide or per post type) | `gcb/set-certificate-defaults` |
 | List, issue, revoke, reinstate or correct certificates | `gcb/list-certificates`, `gcb/issue-certificate`, `gcb/revoke-certificate`, `gcb/reinstate-certificate`, `gcb/reissue-certificate` |
 | How comments and reactions are set up | `gcb/comment-settings` (change its settings with `gcb/update-settings`, `comments.*`) |
 | Any suite setting | `gcb/get-settings` / `gcb/update-settings` |
