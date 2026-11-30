@@ -1,13 +1,13 @@
 ---
 name: gcb-start-here
-description: "Use when doing any Bricks work on a WordPress site running the Grasshopper Community Builder plugins: courses, lessons, modules, curriculum, events, RSVPs, groups, members, member dashboards, community, paywalls, members-only or restricted content, drip or locked lessons, notifications, comments and reactions, certificates. Load before the first write. Routes to the matching gcb- skill, states the one rule (content lives in posts; templates decide how it looks), and carries the full build guide."
+description: "Use when doing any Bricks work on a WordPress site running the Grasshopper's Community Builder plugins: courses, lessons, modules, curriculum, events, RSVPs, groups, members, member dashboards, community, paywalls, members-only or restricted content, drip or locked lessons, notifications, comments and reactions, certificates. Load before the first write. Routes to the matching gcb- skill, states the one rule (content lives in posts; templates decide how it looks), and carries the full build guide."
 ---
 
-<!-- Generated from Grasshopper Community Builder 2.0.0 includes/AI/start-here.md by bin/sync-start-here. Edit that file, not this one. -->
+<!-- Generated from Grasshopper's Community Builder 2.0.0 includes/AI/start-here.md by bin/sync-start-here. Edit that file, not this one. -->
 
-# Building with the Grasshopper Community Builder suite
+# Building with the Grasshopper's Community Builder suite
 
-You are connected to a WordPress site running the Bricks theme and the Grasshopper Community Builder plugin family (Groups, Content Locking, Notifications, Comments, Certificates, Courses, Events). You reach it over MCP. You cannot see the site's files, so everything here is what you need to know before you start writing.
+You are connected to a WordPress site running the Bricks theme and the Grasshopper's Community Builder plugin family (Groups, Content Locking, Notifications, Comments, Certificates, Courses, Events). You reach it over MCP. You cannot see the site's files, so everything here is what you need to know before you start writing.
 
 This is about **courses, modules, lessons and events specifically**. General Bricks technique lives in the Bricks skills — see the first section.
 
@@ -18,13 +18,13 @@ This is about **courses, modules, lessons and events specifically**. General Bri
 **Check whether two skills packages are loaded in your client.** Both are client-side, separate from the site's MCP abilities:
 
 * **The Bricks skills** (names start with `bricks-`: `bricks-start-here`, `bricks-dynamic-data`, `bricks-query-loops`, …). Element schemas, the HTML/CSS import workflow, verification.
-* **The Grasshopper Community Builder skills** (names start with `gcb-`: `gcb-start-here`, `gcb-course-templates`, `gcb-frontend-build`, …). This document, split by task.
+* **The Grasshopper's Community Builder skills** (names start with `gcb-`: `gcb-start-here`, `gcb-course-templates`, `gcb-frontend-build`, …). This document, split by task.
 
 Look at the skills available to you. Do **not** call a site ability to check this; it is a fact about your client, not about the site.
 
 **If either is missing, stop and tell the user before building anything.** Say roughly this:
 
-> I can reach your site, but [the Bricks skills / the Grasshopper Community Builder skills / neither skills package] [is / are] installed in this client. Without them I'd be guessing, and Bricks templates fail in ways that look fine in a response and broken on the page. To install them: go to **Grasshopper → Settings → AI** in wp-admin, copy the install prompt, and paste it into this chat. It installs both packages. You may need to restart this client or start a new chat afterwards for them to load.
+> I can reach your site, but [the Bricks skills / the Grasshopper's Community Builder skills / neither skills package] [is / are] installed in this client. Without them I'd be guessing, and Bricks templates fail in ways that look fine in a response and broken on the page. To install them: go to **Grasshopper → Settings → AI** in wp-admin, copy the install prompt, and paste it into this chat. It installs both packages. You may need to restart this client or start a new chat afterwards for them to load.
 
 If the user would rather proceed without them, keep going with this document and call `bricks/start-here` for general Bricks routing. It is a fallback, not a substitute — say so, and keep the scope small.
 
@@ -197,7 +197,7 @@ Look for these groups in the tag picker. Bind to them instead of writing anythin
 
 **Events:** `{event_start}` `{event_end}` `{event_format}` `{event_location_url}` `{event_location_text}` `{event_virtual_url}` `{event_capacity}` `{event_calendar_url}` `{event_series_calendar_url}` `{event_google_calendar_url}` `{event_ticket_url}` `{event_attendee_count}` `{event_spots_remaining}` `{event_is_full}` `{event_waitlist_count}` `{event_user_status}` `{event_user_is_confirmed}` `{event_user_is_waitlisted}` `{event_user_waitlist_position}` `{event_user_can_rsvp}` `{event_user_attendance}` `{event_user_checkin_url}` `{event_user_checkin_qr}`. The last two are the viewer's own ticket (a link and an inline SVG QR code, `{event_user_checkin_qr:300}` for the size): put them only on a page each attendee sees for themselves, never inside an attendee loop.
 
-**Tickets** (sold through WooCommerce or SureCart with Grasshopper Community Commerce): `{event_is_ticketed}` (branch the free RSVP form against buy buttons; a ticketed event refuses free RSVPs) `{event_tickets_on_sale}` `{event_tickets_from_price}` `{event_ticket_url}` (the first ticket on sale) `{event_user_pass_includes}` (on a session: the viewer's collection pass admits them). For several tickets, an **Event Tickets** loop with `{ticket_name}` `{ticket_price}` `{ticket_remaining}` `{ticket_sold}` `{ticket_is_sold_out}` `{ticket_is_on_sale}` `{ticket_sales_end}` `{ticket_buy_url}` `{ticket_product_url}` `{ticket_source}` `{ticket_includes_session}`. A buyer of several seats holds one ticket each: list them with a **My Tickets** loop (the viewer's own rows; `{attendee_checkin_url}` and `{attendee_checkin_qr}` work only there), on the viewer's own page only.
+**Tickets** (sold through WooCommerce or SureCart with Grasshopper's Community Commerce): `{event_is_ticketed}` (branch the free RSVP form against buy buttons; a ticketed event refuses free RSVPs) `{event_tickets_on_sale}` `{event_tickets_from_price}` `{event_ticket_url}` (the first ticket on sale) `{event_user_pass_includes}` (on a session: the viewer's collection pass admits them). For several tickets, an **Event Tickets** loop with `{ticket_name}` `{ticket_price}` `{ticket_remaining}` `{ticket_sold}` `{ticket_is_sold_out}` `{ticket_is_on_sale}` `{ticket_sales_end}` `{ticket_buy_url}` `{ticket_product_url}` `{ticket_source}` `{ticket_includes_session}`. A buyer of several seats holds one ticket each: list them with a **My Tickets** loop (the viewer's own rows; `{attendee_checkin_url}` and `{attendee_checkin_qr}` work only there), on the viewer's own page only.
 
 **Cancelled and recurring events:** `{event_is_cancelled}` (badge it and hide the RSVP form; a cancelled event refuses RSVPs). A recurring event is a series of ordinary events, one per date, in one collection: `{event_is_recurring}` `{event_recurrence}` (the pattern in words) `{event_series_position}` `{event_series_count}` `{event_series_is_next}` `{event_series_next_url}` `{event_series_next_start}` `{event_series_id}`. All dates of a series: a Posts query of Events, meta `_gcb_events_series` = `{event_series_id}`, ordered by `_gcb_events_start`. To show only each series' next date in an events list, give the card a condition with two OR groups: `{event_is_recurring}` empty, or `{event_series_is_next}` not empty.
 
@@ -205,7 +205,7 @@ Look for these groups in the tag picker. Bind to them instead of writing anythin
 
 Inside an **Event Attendees** or **Event Waitlist** loop: `{attendee_name}` `{attendee_avatar}` `{attendee_status}` `{attendee_position}` `{attendee_date}` `{attendee_is_guest}` `{attendee_source}` `{attendee_user_id}` `{attendee_attendance}` (`attended` / `no_show` / empty). `{attendee_source}` reads "RSVP" or "Ticket (WooCommerce)" / "Ticket (SureCart)"; `{attendee_ticket_name}` is the ticket's name. `{attendee_email}` and `{attendee_user_id}` both exist — do not put either on a public template.
 
-**Paid Access** (Grasshopper Community Commerce): `{gcb_access_expires}` `{gcb_access_expires_days}` `{gcb_access_is_subscription}` describe the viewer's paid access to one group: a group ID argument (`{gcb_access_expires:12}`) or the enclosing Groups loop. Empty for lifetime access. Condition `gcb_paid_access_ends_within`, value `7` or `7:12`, for a renew banner. A paywall is the Restricted Content template with a link to the pricing page; there is no buy-link tag.
+**Paid Access** (Grasshopper's Community Commerce): `{gcb_access_expires}` `{gcb_access_expires_days}` `{gcb_access_is_subscription}` describe the viewer's paid access to one group: a group ID argument (`{gcb_access_expires:12}`) or the enclosing Groups loop. Empty for lifetime access. Condition `gcb_paid_access_ends_within`, value `7` or `7:12`, for a renew banner. A paywall is the Restricted Content template with a link to the pricing page; there is no buy-link tag.
 
 **Content Locking:** `{gcb_accessible_<post_type>_ids}`, one per tracked post type. Selectable in a Query Loop's **Include** field, which is how you build a "my courses" listing.
 
@@ -235,11 +235,11 @@ Inside an **Event Attendees** or **Event Waitlist** loop: `{attendee_name}` `{at
 
 **"My courses":** Query Loop over Course with **Include** set to `{gcb_accessible_course_ids}`.
 
-**A member's certificates:** Query type **My Certificates (Grasshopper Community Builder)**, always the viewer's own. **A group's certificates** for its admins: **Group certificates (Grasshopper Community Builder)** with Group ID `{gcb_group_id}`; its tools are Form actions (Revoke / Reinstate / Reissue / Issue certificate). Load `gcb-certificates`.
+**A member's certificates:** Query type **My Certificates (Grasshopper's Community Builder)**, always the viewer's own. **A group's certificates** for its admins: **Group certificates (Grasshopper's Community Builder)** with Group ID `{gcb_group_id}`; its tools are Form actions (Revoke / Reinstate / Reissue / Issue certificate). Load `gcb-certificates`.
 
-**A member's notifications:** Query type **My Notifications (Grasshopper Community Builder)**. Always the current viewer's — there is no setting for showing anybody else's, deliberately.
+**A member's notifications:** Query type **My Notifications (Grasshopper's Community Builder)**. Always the current viewer's — there is no setting for showing anybody else's, deliberately.
 
-**A group dashboard:** Query type **Groups (Grasshopper Community Builder)** (source "Groups I admin" for the admin's dashboard, or "Public groups directory" for a follow page); nest **Group members (Grasshopper Community Builder)** with Group ID `{gcb_group_id}` for the member list — it shows rows only to that group's admins — and **Group invitations (Grasshopper Community Builder)** for pending invites (no Group ID = the viewer's own). A group's posts: an ordinary Posts loop with **Include** `{gcb_group_post_ids}`.
+**A group dashboard:** Query type **Groups (Grasshopper's Community Builder)** (source "Groups I admin" for the admin's dashboard, or "Public groups directory" for a follow page); nest **Group members (Grasshopper's Community Builder)** with Group ID `{gcb_group_id}` for the member list — it shows rows only to that group's admins — and **Group invitations (Grasshopper's Community Builder)** for pending invites (no Group ID = the viewer's own). A group's posts: an ordinary Posts loop with **Include** `{gcb_group_post_ids}`.
 
 **Group admin actions are Bricks Form actions, not abilities.** Create / Update / Delete group, Manage group member (invite, remove, make admin, demote, cancel invitation), My group membership (accept, decline, leave), and Create / Update / Trash group post. Put the group ID in a hidden field set to `{gcb_group_id}` and point the action's Group ID at `{{that_field}}`. Gate each form with the matching condition (`gcb_is_group_admin`, `gcb_can_manage_post`) — the action refuses the wrong person on the server anyway, but a form that always errors is a broken page. For Delete group, the form needs a text field where the person types the group's name.
 
@@ -270,7 +270,7 @@ The unread dot is the one thing the element draws itself, and it has its own con
 
 ## 6b. A comment thread is an element too
 
-With the Comments module on, use the **Comments** element (`gcb-comments`). Do not assemble a thread from Bricks' Post Comments element plus custom code, and do not build your own comment form: the element is what posts, replies, edits, deletes and reacts without a reload, and its form is Bricks' own Form with the **Post comment (Grasshopper Community Builder)** action.
+With the Comments module on, use the **Comments** element (`gcb-comments`). Do not assemble a thread from Bricks' Post Comments element plus custom code, and do not build your own comment form: the element is what posts, replies, edits, deletes and reacts without a reload, and its form is Bricks' own Form with the **Post comment (Grasshopper's Community Builder)** action.
 
 * It arrives as a working thread of ordinary child elements. Restyle or delete them; keep their `data-gcb-comment-*` attributes, which the script relies on.
 * Replies are one flat **Threaded** loop. Indent the looped item with `margin-inline-start: calc(var(--gcb-depth) * 2rem);`, never a loop per level.

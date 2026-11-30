@@ -1,9 +1,9 @@
 ---
 name: gcb-frontend-build
-description: "Use before building, redesigning or restyling any front-facing Bricks surface on a site running the Grasshopper Community Builder plugins: a page, section, hero, header, footer, archive, single template, course page, lesson template, event page, group page, member dashboard or component. Three defaults: author in HTML/CSS and import instead of hand-writing element JSON, bind to query loops and dynamic data instead of static content, and verify the rendered frontend logged in and logged out before reporting done. Applies to any request phrased as build, create, redesign, restyle, lay out, or make a page or template look better."
+description: "Use before building, redesigning or restyling any front-facing Bricks surface on a site running the Grasshopper's Community Builder plugins: a page, section, hero, header, footer, archive, single template, course page, lesson template, event page, group page, member dashboard or component. Three defaults: author in HTML/CSS and import instead of hand-writing element JSON, bind to query loops and dynamic data instead of static content, and verify the rendered frontend logged in and logged out before reporting done. Applies to any request phrased as build, create, redesign, restyle, lay out, or make a page or template look better."
 ---
 
-# Grasshopper Community Builder: building front-facing pages
+# Grasshopper's Community Builder: building front-facing pages
 
 Left alone, Bricks builds come out plain, statically wired and unchecked. These three rules are the defaults. Departing from one needs a stated reason.
 

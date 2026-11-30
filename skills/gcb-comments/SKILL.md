@@ -1,22 +1,22 @@
 ---
 name: gcb-comments
-description: "Use when adding a comment thread, discussion section, replies, reactions or 'like' buttons on comments, a comment count, or a comment form to a page, post, lesson or event template on a site running Grasshopper Community Builder Comments. Covers the Comments element (use it; don't assemble a thread from Bricks' Post Comments or custom code), its default child tree, the three reaction display modes, the Comments and Comment reactions loops, tags and conditions, the --gcb-depth indentation rule, the Post comment form action, and who can see who reacted."
+description: "Use when adding a comment thread, discussion section, replies, reactions or 'like' buttons on comments, a comment count, or a comment form to a page, post, lesson or event template on a site running Grasshopper's Community Builder Comments. Covers the Comments element (use it; don't assemble a thread from Bricks' Post Comments or custom code), its default child tree, the three reaction display modes, the Comments and Comment reactions loops, tags and conditions, the --gcb-depth indentation rule, the Post comment form action, and who can see who reacted."
 ---
 
-# Grasshopper Community Builder: comments
+# Grasshopper's Community Builder: comments
 
 **Requires:** the Comments module. Confirm tags with `bricks/list-dynamic-data-tags` and conditions with `gcb/list-display-conditions`. Read the site's setup with `gcb/comment-settings`.
 
 ## The thread is an element
 
-Insert the **Comments** element (`gcb-comments`, in the Grasshopper Community Builder category) where the discussion goes, usually a single template. Don't use Bricks' **Post Comments** element and don't build a thread from loops and custom JavaScript: the element is what posts, replies, edits, deletes and reacts without a page reload, and redraws the thread with your own markup.
+Insert the **Comments** element (`gcb-comments`, in the Grasshopper's Community Builder category) where the discussion goes, usually a single template. Don't use Bricks' **Post Comments** element and don't build a thread from loops and custom JavaScript: the element is what posts, replies, edits, deletes and reacts without a page reload, and redraws the thread with your own markup.
 
 It arrives as a working, neutral thread you restyle or delete piece by piece:
 
 ```
 Heading "Comments ({gcb_comments_count})"
 Comment form home → member form / visitor form (Bricks Form + Cancel button)
-Comment list → Block looped over Comments (Grasshopper Community Builder)
+Comment list → Block looped over Comments (Grasshopper's Community Builder)
   header: avatar, author, relative date, "Edited", "Awaiting approval"
   content (data-gcb-comment-content) · "This comment was deleted."
   reactions: inline loop · total · Dropdown "my reaction" picker
@@ -39,17 +39,17 @@ Pick on the element (**Reactions display**). The reaction loops follow it.
 | **All** | Every reaction with its count, zeros included | Few reactions (2–4), all equally important |
 | **Just picker** | A summary of used reactions with a total, one "my reaction" button opening every reaction | Many reactions, or a compact design |
 
-Primary is set per reaction by the site owner. Reactions (names, icons, order) are managed on **Grasshopper Community Builder › Comment Settings** only; no ability writes them.
+Primary is set per reaction by the site owner. Reactions (names, icons, order) are managed on **Grasshopper's Community Builder › Comment Settings** only; no ability writes them.
 
 ## Loops
 
-**Comments (Grasshopper Community Builder)**, setting **Structure**:
+**Comments (Grasshopper's Community Builder)**, setting **Structure**:
 - **Threaded** (default): one flat list in reading order, replies under their comment. Bricks loops can't nest per level, so indent with one rule on the looped item: `margin-inline-start: calc(var(--gcb-depth) * 2rem);`. Each item carries `--gcb-depth` (0 = top level). Never duplicate the item per level.
 - **Top-level comments only**, and **Replies to the current comment** (nested inside a top-level loop, for two-level designs).
 
 Page size, depth and order come from Settings › Discussion. Bricks' **Pagination** element doesn't support this loop: use the tree's "Show more comments" button, or a Load more interaction / infinite scroll.
 
-**Comment reactions (Grasshopper Community Builder)**, only inside a Comments item, setting **Show**: **Inline** / **Picker** (both follow the display mode), **Used reactions only**, **Every reaction**. Items are already clickable buttons (`role`, `aria-pressed`, `aria-label`); a visitor gets them disabled. Show the icon with an **Icon** element set to dynamic data `{gcb_reaction_icon}`.
+**Comment reactions (Grasshopper's Community Builder)**, only inside a Comments item, setting **Show**: **Inline** / **Picker** (both follow the display mode), **Used reactions only**, **Every reaction**. Items are already clickable buttons (`role`, `aria-pressed`, `aria-label`); a visitor gets them disabled. Show the icon with an **Icon** element set to dynamic data `{gcb_reaction_icon}`.
 
 ## Tags
 
@@ -73,7 +73,7 @@ Inside the element: `{gcb_comments_count}` (approved comments).
 
 ## The form
 
-Bricks' own **Form** with the action **Post comment (Grasshopper Community Builder)**: never a custom form, a REST call or a different action. The same form posts, replies and edits; hidden fields `gcb_parent`, `gcb_edit`, `gcb_post` are filled by the script, so keep them with those exact Names. Map the comment (and for visitors, name and email) fields in the action. The tree has two forms, members and visitors, shown by condition; keep both if visitors may comment.
+Bricks' own **Form** with the action **Post comment (Grasshopper's Community Builder)**: never a custom form, a REST call or a different action. The same form posts, replies and edits; hidden fields `gcb_parent`, `gcb_edit`, `gcb_post` are filled by the script, so keep them with those exact Names. Map the comment (and for visitors, name and email) fields in the action. The tree has two forms, members and visitors, shown by condition; keep both if visitors may comment.
 
 ## What Discussion still decides
 

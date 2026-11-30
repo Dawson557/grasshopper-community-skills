@@ -1,9 +1,9 @@
 ---
 name: gcb-course-templates
-description: "Use when building or fixing a course page, lesson template, module section, curriculum or course outline, course sidebar or docs sidebar, lesson navigation (previous/next), progress bar, continue or resume button, mark-complete button, or a drip-locked lesson on a site running Grasshopper Community Courses. Covers Course, Module and Lesson Single templates, the Post Content element, the gcb_drip_available condition pair, course → module → lesson loops (a module's lessons = Lesson loop, Child of {module_id}), ungrouped lessons, and the progress, resume and navigation tags."
+description: "Use when building or fixing a course page, lesson template, module section, curriculum or course outline, course sidebar or docs sidebar, lesson navigation (previous/next), progress bar, continue or resume button, mark-complete button, or a drip-locked lesson on a site running Grasshopper's Community Courses. Covers Course, Module and Lesson Single templates, the Post Content element, the gcb_drip_available condition pair, course → module → lesson loops (a module's lessons = Lesson loop, Child of {module_id}), ungrouped lessons, and the progress, resume and navigation tags."
 ---
 
-# Grasshopper Community Builder: course templates
+# Grasshopper's Community Builder: course templates
 
 **Requires:** the Courses add-on. Confirm tags with `bricks/list-dynamic-data-tags` and conditions with `gcb/list-display-conditions` on the live site; they win over this file. Loop and tag mechanics: `bricks-query-loops`, `bricks-dynamic-data`.
 

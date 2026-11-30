@@ -1,9 +1,9 @@
 ---
 name: gcb-course-structure
-description: "Use when changing a course's shape on a site running Grasshopper Community Courses: add a lesson to a course, move or detach a lesson, reorder lessons, group lessons into modules, ungroup a lesson, reorder modules, or read and set drip rules (unlock lessons in order, open after a delay, on a date, or when an event is recorded). Read with gcb/get-course-structure first, then write with the gcb/set-lesson-*, gcb/set-module-order and gcb/set-drip-rules abilities, never raw parent or menu_order."
+description: "Use when changing a course's shape on a site running Grasshopper's Community Courses: add a lesson to a course, move or detach a lesson, reorder lessons, group lessons into modules, ungroup a lesson, reorder modules, or read and set drip rules (unlock lessons in order, open after a delay, on a date, or when an event is recorded). Read with gcb/get-course-structure first, then write with the gcb/set-lesson-*, gcb/set-module-order and gcb/set-drip-rules abilities, never raw parent or menu_order."
 ---
 
-# Grasshopper Community Builder: course structure and drip
+# Grasshopper's Community Builder: course structure and drip
 
 **Requires:** the Courses add-on. Call abilities through `mcp-adapter-execute-ability` with the slash name. `gcb/get-drip-rules` lists the rule types this site accepts; trust it over this file.
 

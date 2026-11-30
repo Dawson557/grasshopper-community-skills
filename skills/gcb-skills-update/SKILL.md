@@ -1,12 +1,12 @@
 ---
 name: gcb-skills-update
-description: "Use when the user asks to update, upgrade or check the version of the Grasshopper Community Builder skills (the gcb- skills), or when gcb-skills-update-check reports GCB_SKILLS_UPDATE_AVAILABLE."
+description: "Use when the user asks to update, upgrade or check the version of the Grasshopper's Community Builder skills (the gcb- skills), or when gcb-skills-update-check reports GCB_SKILLS_UPDATE_AVAILABLE."
 allowed-tools:
   - Bash
   - Read
 ---
 
-# Grasshopper Community Builder: update the skills
+# Grasshopper's Community Builder: update the skills
 
 The skills are released at https://github.com/Dawson557/grasshopper-community-skills, versioned separately from the plugins. The latest release is always the right one.
 

@@ -1,9 +1,9 @@
 ---
 name: gcb-notifications
-description: "Use when adding a notification bell, notification inbox or dropdown, unread count or badge, a notification list or activity feed, a 'send a notification to my group' form, or an email or notification preferences page on a site running Grasshopper Community Builder Notifications. Covers the Notifications element (use it; don't assemble a bell), the Notification preferences element (use it; don't build a preferences form), the My Notifications loop and tags, notification categories, and the Send notification form action."
+description: "Use when adding a notification bell, notification inbox or dropdown, unread count or badge, a notification list or activity feed, a 'send a notification to my group' form, or an email or notification preferences page on a site running Grasshopper's Community Builder Notifications. Covers the Notifications element (use it; don't assemble a bell), the Notification preferences element (use it; don't build a preferences form), the My Notifications loop and tags, notification categories, and the Send notification form action."
 ---
 
-# Grasshopper Community Builder: notifications
+# Grasshopper's Community Builder: notifications
 
 **Requires:** the Notifications module. Confirm tags with `bricks/list-dynamic-data-tags`.
 
@@ -22,7 +22,7 @@ In the builder, sample rows appear and read/unread markers both show: conditions
 
 ## Lists elsewhere
 
-Query type **My Notifications (Grasshopper Community Builder)**. Always the viewer's own; there's no setting to show anyone else's. It already leaves out what the viewer has muted.
+Query type **My Notifications (Grasshopper's Community Builder)**. Always the viewer's own; there's no setting to show anyone else's. It already leaves out what the viewer has muted.
 
 Tags inside: `{gcb_notification_title}` `{gcb_notification_message}` `{gcb_notification_url}` `{gcb_notification_date}` `{gcb_notification_type}` `{gcb_notification_category}` `{gcb_notification_is_unread}`. Anywhere: `{gcb_unread_notification_count}`.
 
@@ -32,7 +32,7 @@ The bell marks notifications without a link read when it opens (element setting 
 
 ## Preferences page: an element, not a form
 
-Insert **Notification preferences** (`gcb-notification-preferences`, in the Grasshopper Community Builder element category). It renders the viewer's grid: an email master switch, then each notification **category** and each of their groups, with an *In the site* and a *By email* checkbox, and a Save button. Only ever saves the viewer's own.
+Insert **Notification preferences** (`gcb-notification-preferences`, in the Grasshopper's Community Builder element category). It renders the viewer's grid: an email master switch, then each notification **category** and each of their groups, with an *In the site* and a *By email* checkbox, and a Save button. Only ever saves the viewer's own.
 
 - **Never build a preferences form.** The "Save notification preferences" form action was removed; the grid depends on the member and can't be a fixed Form.
 - Change wording under its **Text** controls; style from the Style tab. Builder shows sample rows.

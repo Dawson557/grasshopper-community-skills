@@ -1,10 +1,10 @@
-# Grasshopper Community Skills — Changelog
+# Grasshopper's Community Skills — Changelog
 
 One short line per change. This package is versioned separately from the plugins.
 
 ## 1.0.0
 
-* Breaking: the package is now Grasshopper Community Skills (`grasshopper-community-skills`) for Grasshopper Community Builder 2.0.0. Every skill is `gcb-*` (`gcb-start-here`, `gcb-course-templates`, …), the tags are `{gcb_*}`, the abilities `gcb/*`, the install path `~/.bricks/skills/grasshopper-community-skills` and the scripts `gcb-skills-update-check` and `gcb-skills-upgrade`. Delete the old `bce-*` skill folders and install this package; `bce-skills` 0.5.0 says the same.
+* Breaking: the package is now Grasshopper's Community Skills (`grasshopper-community-skills`) for Grasshopper's Community Builder 2.0.0. Every skill is `gcb-*` (`gcb-start-here`, `gcb-course-templates`, …), the tags are `{gcb_*}`, the abilities `gcb/*`, the install path `~/.bricks/skills/grasshopper-community-skills` and the scripts `gcb-skills-update-check` and `gcb-skills-upgrade`. Delete the old `bce-*` skill folders and install this package; `bce-skills` 0.5.0 says the same.
 * `gcb-course-templates` and `gcb-start-here`: modules have no pages unless Courses > Settings > General > Module pages is on (Courses 1.2.0).
 
 ## 0.4.0

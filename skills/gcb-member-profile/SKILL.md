@@ -1,9 +1,9 @@
 ---
 name: gcb-member-profile
-description: "Use when building a front-end edit-profile page, account settings or 'my account' page, profile photo or avatar upload, a bio or custom user fields form (ACF, Meta Box), or a change-email or change-password form on a site running the Grasshopper Community Builder plugins. Covers the Block wp-admin and Block API changes settings, why members' profile edits must not go through wp-admin or the REST API, and the form routes that keep working for them."
+description: "Use when building a front-end edit-profile page, account settings or 'my account' page, profile photo or avatar upload, a bio or custom user fields form (ACF, Meta Box), or a change-email or change-password form on a site running the Grasshopper's Community Builder plugins. Covers the Block wp-admin and Block API changes settings, why members' profile edits must not go through wp-admin or the REST API, and the form routes that keep working for them."
 ---
 
-# Grasshopper Community Builder: front-end profile pages
+# Grasshopper's Community Builder: front-end profile pages
 
 **Requires:** nothing beyond core. The settings below are Content Locking's; with that module off, neither block exists. Form mechanics: `bricks-forms`.
 
@@ -29,9 +29,9 @@ All of these submit through `admin-ajax.php`, `admin-post.php` or the page itsel
   - The user is always `get_current_user_id()`. Never take a user ID from the submission.
   - Allowlist the keys you write. Never write `role`, capabilities, `user_login`, or any `gcb_` key. Group membership and access grants are the plugin's own tables and actions, not user meta.
   - Values are in `$form->get_fields()['form-field-<field id>']`; uploads in `$form->get_uploaded_files()['form-field-<field id>']` (each a `wp_handle_upload()` result: `file`, `url`, `type`). Report with `$form->set_result( [ 'type' => 'error', 'message' => … ] )`.
-- **Profile photo.** Use the **Profile Photos** module (`avatars`; off by default, turned on under Settings > Feature Modules): a File field plus the **Update profile photo (Grasshopper Community Builder)** form action (*Photo field ID*, optional *Person* user ID, *Remove photo*, *Saved/Removed message*), shown with `{gcb_avatar_url}` / `{gcb_has_avatar}` and gated with `{gcb_can_edit_avatar}`. It works for members without `upload_files`, crops to a square, and replaces Gravatar in `get_avatar()` everywhere. Leave the File field's Storage at the default. Another user's photo needs `edit_user` or a `gcb_avatar_may_edit` filter grant. Without the module: create the attachment server-side in a custom handler (`wp_insert_attachment()`), store its ID in user meta, and filter `pre_get_avatar_data`, or `get_avatar()` ignores it.
+- **Profile photo.** Use the **Profile Photos** module (`avatars`; off by default, turned on under Settings > Feature Modules): a File field plus the **Update profile photo (Grasshopper's Community Builder)** form action (*Photo field ID*, optional *Person* user ID, *Remove photo*, *Saved/Removed message*), shown with `{gcb_avatar_url}` / `{gcb_has_avatar}` and gated with `{gcb_can_edit_avatar}`. It works for members without `upload_files`, crops to a square, and replaces Gravatar in `get_avatar()` everywhere. Leave the File field's Storage at the default. Another user's photo needs `edit_user` or a `gcb_avatar_may_edit` filter grant. Without the module: create the attachment server-side in a custom handler (`wp_insert_attachment()`), store its ID in user meta, and filter `pre_get_avatar_data`, or `get_avatar()` ignores it.
 
-- **Certificate Name and certificate fields** (Certificates module): use the **Save certificate details (Grasshopper Community Builder)** form action, not a custom handler. It writes the member's own `gcb_certificate_name` and fields and issues certificates waiting for them. Prefill the name with `{certificate_name}`. See `gcb-certificates`.
+- **Certificate Name and certificate fields** (Certificates module): use the **Save certificate details (Grasshopper's Community Builder)** form action, not a custom handler. It writes the member's own `gcb_certificate_name` and fields and issues certificates waiting for them. Prefill the name with `{certificate_name}`. See `gcb-certificates`.
 
 ## Never
 

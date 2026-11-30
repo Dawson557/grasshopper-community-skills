@@ -1,9 +1,9 @@
 ---
 name: gcb-content-locking
-description: "Use when building a paywall, members-only area, locked or restricted content, a 'join to unlock' or upgrade offer, a Restricted Content template, a 'my courses' list, or a grant-access or free-course form on a site running Grasshopper Community Builder Content Locking. Covers the gcb_has_access and gcb_in_group conditions, Restricted Content templates (Entire website condition, never the post type), accessible-content loops, the Grant content access form action, and locked vs not-yet-released (drip)."
+description: "Use when building a paywall, members-only area, locked or restricted content, a 'join to unlock' or upgrade offer, a Restricted Content template, a 'my courses' list, or a grant-access or free-course form on a site running Grasshopper's Community Builder Content Locking. Covers the gcb_has_access and gcb_in_group conditions, Restricted Content templates (Entire website condition, never the post type), accessible-content loops, the Grant content access form action, and locked vs not-yet-released (drip)."
 ---
 
-# Grasshopper Community Builder: content locking and paywalls
+# Grasshopper's Community Builder: content locking and paywalls
 
 **Requires:** Content Locking (and Groups) in the core plugin. Call `gcb/list-display-conditions` before writing any condition; a key from a deactivated module is refused. Element condition mechanics: `bricks-element-conditions`.
 
@@ -22,7 +22,7 @@ Nothing is hidden on the page unless you add a condition. The URL still renders.
 - offer: `gcb_has_access` `==` `0`
 - tiers: `gcb_in_group` takes an **array of numeric group IDs** from `gcb/list-groups`. Never guess IDs.
 
-Writes go through Bricks' `bricks/update-element-conditions`. If a `gcb_` key is refused as unknown, the owner switched off "Let AI write this plugin family's display conditions" on **Grasshopper Community Builder → Settings → AI**. Tell them; don't work around it.
+Writes go through Bricks' `bricks/update-element-conditions`. If a `gcb_` key is refused as unknown, the owner switched off "Let AI write this plugin family's display conditions" on **Grasshopper's Community Builder → Settings → AI**. Tell them; don't work around it.
 
 ## Tell them how to get in: the Restricted Content template
 

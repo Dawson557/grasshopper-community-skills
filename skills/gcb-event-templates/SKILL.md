@@ -1,9 +1,9 @@
 ---
 name: gcb-event-templates
-description: "Use when building an event page, event single template, events list or calendar-style listing, RSVP or cancel button, waitlist, attendee list, spots-left or sold-out badge, ticket or pass buttons, a festival or conference agenda, recurring event dates or a cancelled badge on a site running Grasshopper Community Events. Covers the event dynamic tags and meta keys, Event Attendees, Event Waitlist, Event Tickets and My Tickets loops, collections, recurring series, the RSVP and Cancel RSVP form actions, and what must never be shown publicly."
+description: "Use when building an event page, event single template, events list or calendar-style listing, RSVP or cancel button, waitlist, attendee list, spots-left or sold-out badge, ticket or pass buttons, a festival or conference agenda, recurring event dates or a cancelled badge on a site running Grasshopper's Community Events. Covers the event dynamic tags and meta keys, Event Attendees, Event Waitlist, Event Tickets and My Tickets loops, collections, recurring series, the RSVP and Cancel RSVP form actions, and what must never be shown publicly."
 ---
 
-# Grasshopper Community Builder: event templates
+# Grasshopper's Community Builder: event templates
 
 **Requires:** the Events add-on. Confirm tags with `bricks/list-dynamic-data-tags`. There's no pre-built event page or calendar: build them from loops and tags. Event body text goes in the Event post, not the template.
 
@@ -44,7 +44,7 @@ A recurring event is a series of ordinary events, one per date, in one collectio
 
 ## Tickets
 
-Tickets are store products (WooCommerce or SureCart, through Grasshopper Community Commerce) linked to an event or collection in its Event settings. A ticketed event refuses free RSVPs.
+Tickets are store products (WooCommerce or SureCart, through Grasshopper's Community Commerce) linked to an event or collection in its Event settings. A ticketed event refuses free RSVPs.
 
 - Show the RSVP form when `{event_is_ticketed}` is empty, buy buttons when it isn't. `{event_ticket_url}` links the first ticket on sale; `{event_tickets_from_price}` is "from $25".
 - Several tickets: an **Event Tickets** loop (On sale only, if wanted) with `{ticket_name}` `{ticket_price}` `{ticket_remaining}` `{ticket_is_sold_out}` `{ticket_is_on_sale}` `{ticket_sales_end}` `{ticket_buy_url}`.

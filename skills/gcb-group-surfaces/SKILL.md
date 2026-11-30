@@ -1,9 +1,9 @@
 ---
 name: gcb-group-surfaces
-description: "Use when building a group page, group directory, member dashboard, community area, team or cohort page, group admin tools (invite, remove, promote or demote members, edit or delete a group), a join-group or leave-group button, invitations, or group-owned posts (a group newsletter, a 'post to my group' form) on a site running Grasshopper Community Builder Groups. Covers the Groups, Group members and Group invitations loops, group tags, group-admin conditions, the group Form actions and the Group Content post forms."
+description: "Use when building a group page, group directory, member dashboard, community area, team or cohort page, group admin tools (invite, remove, promote or demote members, edit or delete a group), a join-group or leave-group button, invitations, or group-owned posts (a group newsletter, a 'post to my group' form) on a site running Grasshopper's Community Builder Groups. Covers the Groups, Group members and Group invitations loops, group tags, group-admin conditions, the group Form actions and the Group Content post forms."
 ---
 
-# Grasshopper Community Builder: groups and member dashboards
+# Grasshopper's Community Builder: groups and member dashboards
 
 **Requires:** the Groups module (Group Content for group-owned posts). Confirm tags with `bricks/list-dynamic-data-tags` and conditions with `gcb/list-display-conditions`. Form mechanics: `bricks-forms`.
 
@@ -11,9 +11,9 @@ description: "Use when building a group page, group directory, member dashboard,
 
 | Query type | Returns |
 |---|---|
-| **Groups (Grasshopper Community Builder)** | The viewer's groups: all, admin of, member of, or the **public groups directory** |
-| **Group members (Grasshopper Community Builder)** | One group's members. Group ID `{gcb_group_id}` when nested in a Groups loop. **Rows only for that group's admins** |
-| **Group invitations (Grasshopper Community Builder)** | No Group ID: the viewer's own invitations. With one: that group's invitees, for its admins |
+| **Groups (Grasshopper's Community Builder)** | The viewer's groups: all, admin of, member of, or the **public groups directory** |
+| **Group members (Grasshopper's Community Builder)** | One group's members. Group ID `{gcb_group_id}` when nested in a Groups loop. **Rows only for that group's admins** |
+| **Group invitations (Grasshopper's Community Builder)** | No Group ID: the viewer's own invitations. With one: that group's invitees, for its admins |
 | Posts loop, **Include** `{gcb_group_post_ids}` | A group's posts (inside a Groups loop, or `{gcb_group_post_ids:12}`) |
 
 A dashboard nests them: Groups loop → Group members + Group invitations. Pending (unpublished) group posts can't be looped: Bricks posts loops only return published posts.

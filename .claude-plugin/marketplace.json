@@ -5,13 +5,13 @@
     "url": "https://grasshopperweb.agency"
   },
   "metadata": {
-    "description": "Agent skills for the Grasshopper Community Builder plugin suite.",
+    "description": "Agent skills for the Grasshopper's Community Builder plugin suite.",
     "version": "1.0.0"
   },
   "plugins": [
     {
       "name": "grasshopper-community",
-      "description": "Skills for building Bricks templates on sites running the Grasshopper Community Builder plugins: courses, modules and lessons, drip, content locking, events, groups, notifications, comments and certificates.",
+      "description": "Skills for building Bricks templates on sites running the Grasshopper's Community Builder plugins: courses, modules and lessons, drip, content locking, events, groups, notifications, comments and certificates.",
       "source": "./",
       "strict": false,
       "skills": [

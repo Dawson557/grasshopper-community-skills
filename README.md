@@ -1,6 +1,6 @@
-# Grasshopper Community Skills
+# Grasshopper's Community Skills
 
-Agent skills for sites running the [Grasshopper Community Builder](https://grasshopperweb.agency/) plugins: courses, modules and lessons, drip, content locking, events, groups and notifications, built with the Bricks theme.
+Agent skills for sites running the [Grasshopper's Community Builder](https://grasshopperweb.agency/) plugins: courses, modules and lessons, drip, content locking, events, groups and notifications, built with the Bricks theme.
 
 The plugins expose abilities an AI client can call over MCP. These skills are the manual for them: where lesson content belongs, which loops and tags to bind to, which conditions keep locked content locked, and what fails silently on the page.
 
@@ -8,11 +8,11 @@ The plugins expose abilities an AI client can call over MCP. These skills are th
 
 - Bricks 2.4 or newer, with its abilities switched on under **Bricks → AI**
 - The MCP Adapter plugin, active
-- Grasshopper Community Builder (core) 2.0.0 or newer
+- Grasshopper's Community Builder (core) 2.0.0 or newer
 - **The Bricks skills** from https://github.com/codeerhq/bricks-skills. These skills build on them and don't repeat them
 - An MCP client that can load skills
 
-The easiest route: in wp-admin go to **Grasshopper Community Builder → Settings → AI**, copy the install prompt, and paste it into your AI client. It installs the Bricks skills too if they're missing.
+The easiest route: in wp-admin go to **Grasshopper's Community Builder → Settings → AI**, copy the install prompt, and paste it into your AI client. It installs the Bricks skills too if they're missing.
 
 ## Install
 
