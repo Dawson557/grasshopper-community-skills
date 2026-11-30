@@ -17,7 +17,7 @@ It arrives as a working, neutral thread you restyle or delete piece by piece:
 Heading "Comments ({gcb_comments_count})"
 Comment form home → member form / visitor form (Bricks Form + Cancel button)
 Comment list → Block looped over Comments (Grasshopper's Community Builder)
-  header: avatar, author, relative date, "Edited", "Awaiting approval"
+  header: avatar, author, badge (Teacher / Host), relative date, "Edited", "Awaiting approval"
   content (data-gcb-comment-content) · "This comment was deleted."
   reactions: inline loop · total · Dropdown "my reaction" picker
   actions: Reply · Edit · Delete
@@ -53,7 +53,7 @@ Page size, depth and order come from Settings › Discussion. Bricks' **Paginati
 
 ## Tags
 
-Inside a Comments item: `{gcb_comment_author_name}` `{gcb_comment_author_avatar}` (Image element; `:48` for size) `{gcb_comment_author_url}` `{gcb_comment_content}` `{gcb_comment_date}` (`:F j, Y` for a format) `{gcb_comment_date_relative}` `{gcb_comment_permalink}` `{gcb_comment_parent_author_name}` `{gcb_comment_depth}` `{gcb_comment_reply_count}` `{gcb_comment_reaction_total}` `{gcb_comment_my_reaction_name}` `{gcb_comment_my_reaction_icon}` `{gcb_comment_reactors}` `{gcb_comment_id}`.
+Inside a Comments item: `{gcb_comment_author_name}` `{gcb_comment_author_avatar}` (Image element; `:48` for size) `{gcb_comment_author_url}` `{gcb_comment_content}` `{gcb_comment_date}` (`:F j, Y` for a format) `{gcb_comment_date_relative}` `{gcb_comment_permalink}` `{gcb_comment_parent_author_name}` `{gcb_comment_author_badge}` `{gcb_comment_depth}` `{gcb_comment_reply_count}` `{gcb_comment_reaction_total}` `{gcb_comment_my_reaction_name}` `{gcb_comment_my_reaction_icon}` `{gcb_comment_reactors}` `{gcb_comment_id}`.
 Inside a Comment reactions item: `{gcb_reaction_name}` `{gcb_reaction_icon}` `{gcb_reaction_count}` `{gcb_reaction_key}` `{gcb_reaction_reactors}`.
 Inside the element: `{gcb_comments_count}` (approved comments).
 
@@ -67,6 +67,7 @@ Inside the element: `{gcb_comments_count}` (approved comments).
 | `gcb_comment_can_reply` / `_can_edit` / `_can_delete` | Reply, Edit, Delete |
 | `gcb_comment_is_pending` / `_is_edited` / `_is_deleted` | "Awaiting approval", "Edited", the deleted placeholder (hide avatar, content, reactions, actions) |
 | `gcb_comment_is_mine` / `_has_replies` / `_has_my_reaction` | Highlighting |
+| `gcb_comment_author_has_badge` | The element showing `{gcb_comment_author_badge}` |
 | `gcb_comment_depth` (number, `==` … `<`) | Depth-specific styling |
 | `gcb_reactors_visible` | Anything using the Who reacted tags |
 | `gcb_reaction_is_mine` | Inside a reactions item |
@@ -74,6 +75,10 @@ Inside the element: `{gcb_comments_count}` (approved comments).
 ## The form
 
 Bricks' own **Form** with the action **Post comment (Grasshopper's Community Builder)**: never a custom form, a REST call or a different action. The same form posts, replies and edits; hidden fields `gcb_parent`, `gcb_edit`, `gcb_post` are filled by the script, so keep them with those exact Names. Map the comment (and for visitors, name and email) fields in the action. The tree has two forms, members and visitors, shown by condition; keep both if visitors may comment.
+
+## Teachers and hosts
+
+A course's teachers (on the course and its lessons) and an event's hosts lead the thread. Their comments carry a badge, they can delete anyone's comment there (not edit), and they're notified about new comments. Nothing to build: the default tree already shows the badge beside the name and the Delete button's `gcb_comment_can_delete` already lets them. On a thread built before badges existed, add a Basic Text `{gcb_comment_author_badge}` with condition `gcb_comment_author_has_badge`. The text ("Teacher", "Host", or the owner's own, per language) comes from Comment Settings › Badges or `gcb/set-comment-badge`. Never type "Teacher" into the template.
 
 ## What Discussion still decides
 
@@ -85,6 +90,6 @@ Settings › Discussion: who may comment (logged-in only), name and email, moder
 
 ## Verify
 
-As a member: post, reply, edit, delete and react, with no reload and no console errors. As another member: no Edit or Delete on someone else's comment. Logged out: counts show, reactions are inert, the visitor form appears only if Discussion allows it. On a locked post as a member without access: no thread at all.
+As a member: post, reply, edit, delete and react, with no reload and no console errors. As another member: no Edit or Delete on someone else's comment. As a teacher or host: their badge on their own comments, Delete (no Edit) on others'. Logged out: counts show, reactions are inert, the visitor form appears only if Discussion allows it. On a locked post as a member without access: no thread at all.
 
 Docs: https://grasshopperweb.agency/lessons/comments-the-comments-element/

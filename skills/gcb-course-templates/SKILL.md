@@ -1,6 +1,6 @@
 ---
 name: gcb-course-templates
-description: "Use when building or fixing a course page, lesson template, module section, curriculum or course outline, course sidebar or docs sidebar, lesson navigation (previous/next), progress bar, continue or resume button, mark-complete button, or a drip-locked lesson on a site running Grasshopper's Community Courses. Covers Course, Module and Lesson Single templates, the Post Content element, the gcb_drip_available condition pair, course → module → lesson loops (a module's lessons = Lesson loop, Child of {module_id}), ungrouped lessons, and the progress, resume and navigation tags."
+description: "Use when building or fixing a course page, lesson template, module section, curriculum or course outline, course sidebar or docs sidebar, lesson navigation (previous/next), progress bar, continue or resume button, mark-complete button, a 'your teachers' or instructors section, or a drip-locked lesson on a site running Grasshopper's Community Courses. Covers Course, Module and Lesson Single templates, the Post Content element, the gcb_drip_available condition pair, course → module → lesson loops (a module's lessons = Lesson loop, Child of {module_id}), ungrouped lessons, the Course Teachers loop, and the progress, resume and navigation tags."
 ---
 
 # Grasshopper's Community Builder: course templates
@@ -52,6 +52,15 @@ Silent failures:
 | `{lesson_is_complete}` | Checkmarks |
 
 Conditions: `gcb_lesson_complete`, `gcb_module_complete`, `gcb_course_complete`.
+
+## Teachers
+
+Set on the course's edit screen (Course Settings › Teachers), never in a template. A course's teachers cover its modules and lessons.
+
+- "Your teachers": a **Course Teachers (Grasshopper's Community Builder)** loop. It yields WordPress users: `{wp_user_display_name}`, `{wp_user_picture}`, `{wp_user_description}` inside. Empty Course ID = the course of the course, module or lesson being viewed. Hide the section when `{course_teacher_ids}` is empty.
+- Teacher-only bits (a note, an edit link): condition `gcb_is_course_teacher` (Viewer teaches this course).
+- "Courses I teach": Posts loop of Course, meta query `_gcb_course_teacher` `=` `{wp_user_id}`.
+- Teachers bypass drip like editors, so check drip as a learner, not a teacher.
 
 ## Forms (Bricks Form actions)
 

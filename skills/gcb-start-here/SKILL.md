@@ -3,7 +3,7 @@ name: gcb-start-here
 description: "Use when doing any Bricks work on a WordPress site running the Grasshopper's Community Builder plugins: courses, lessons, modules, curriculum, events, RSVPs, groups, members, member dashboards, community, paywalls, members-only or restricted content, drip or locked lessons, notifications, comments and reactions, certificates. Load before the first write. Routes to the matching gcb- skill, states the one rule (content lives in posts; templates decide how it looks), and carries the full build guide."
 ---
 
-<!-- Generated from Grasshopper's Community Builder 2.0.1 includes/AI/start-here.md by bin/sync-start-here. Edit that file, not this one. -->
+<!-- Generated from Grasshopper's Community Builder 2.1.0 includes/AI/start-here.md by bin/sync-start-here. Edit that file, not this one. -->
 
 # Building with the Grasshopper's Community Builder suite
 
@@ -193,9 +193,11 @@ Look for these groups in the tag picker. Bind to them instead of writing anythin
 
 `{course_id}` and `{module_id}` both mean "the one in play here" — the course whether you are on a course, a lesson or a module; the module whether you are on a module or a lesson. That is what lets the same block move between templates unchanged. There is one tag per fact; if you are reaching for a second way to get something, you have the wrong tag.
 
+**Course teachers:** list them with a **Course Teachers** loop (WordPress users, so `{wp_user_*}` tags inside; empty Course ID = the course of the course, module or lesson in context). `{course_teacher_ids}` is empty when a course has none, for hiding the section. Condition `gcb_is_course_teacher` shows something only to the course's teachers. "Courses I teach": a Posts query of Course with meta `_gcb_course_teacher` = `{wp_user_id}`. Teachers are set on the course's edit screen, never in a template.
+
 **Content drip:** `{drip_is_available}` `{drip_unlocks_at}` `{drip_unlocks_in}` `{drip_lock_reason}` `{course_enrolled_at}` `{course_available_lesson_ids}`
 
-**Events:** `{event_start}` `{event_end}` `{event_format}` `{event_location_url}` `{event_location_text}` `{event_virtual_url}` `{event_capacity}` `{event_calendar_url}` `{event_series_calendar_url}` `{event_google_calendar_url}` `{event_ticket_url}` `{event_attendee_count}` `{event_spots_remaining}` `{event_is_full}` `{event_waitlist_count}` `{event_user_status}` `{event_user_is_confirmed}` `{event_user_is_waitlisted}` `{event_user_waitlist_position}` `{event_user_can_rsvp}` `{event_user_attendance}` `{event_user_checkin_url}` `{event_user_checkin_qr}`. The last two are the viewer's own ticket (a link and an inline SVG QR code, `{event_user_checkin_qr:300}` for the size): put them only on a page each attendee sees for themselves, never inside an attendee loop.
+**Events:** `{event_start}` `{event_end}` `{event_format}` `{event_location_url}` `{event_location_text}` `{event_virtual_url}` `{event_capacity}` `{event_calendar_url}` `{event_series_calendar_url}` `{event_google_calendar_url}` `{event_ticket_url}` `{event_attendee_count}` `{event_spots_remaining}` `{event_is_full}` `{event_waitlist_count}` `{event_user_status}` `{event_user_is_confirmed}` `{event_user_is_waitlisted}` `{event_user_waitlist_position}` `{event_user_can_rsvp}` `{event_user_attendance}` `{event_user_checkin_url}` `{event_user_checkin_qr}`. The last two are the viewer's own ticket (a link and an inline SVG QR code, `{event_user_checkin_qr:300}` for the size): put them only on a page each attendee sees for themselves, never inside an attendee loop. Hosts check people in on the front end with the **Event Check-in** element (`gcb-events-checkin`; condition `gcb_events_can_checkin`): never assemble one from loops or forms.
 
 **Tickets** (sold through WooCommerce or SureCart with Grasshopper's Community Commerce): `{event_is_ticketed}` (branch the free RSVP form against buy buttons; a ticketed event refuses free RSVPs) `{event_tickets_on_sale}` `{event_tickets_from_price}` `{event_ticket_url}` (the first ticket on sale) `{event_user_pass_includes}` (on a session: the viewer's collection pass admits them). For several tickets, an **Event Tickets** loop with `{ticket_name}` `{ticket_price}` `{ticket_remaining}` `{ticket_sold}` `{ticket_is_sold_out}` `{ticket_is_on_sale}` `{ticket_sales_end}` `{ticket_buy_url}` `{ticket_product_url}` `{ticket_source}` `{ticket_includes_session}`. A buyer of several seats holds one ticket each: list them with a **My Tickets** loop (the viewer's own rows; `{attendee_checkin_url}` and `{attendee_checkin_qr}` work only there), on the viewer's own page only.
 
@@ -219,7 +221,7 @@ Inside an **Event Attendees** or **Event Waitlist** loop: `{attendee_name}` `{at
 
 **Notifications:** `{gcb_unread_notification_count}` works anywhere. The rest only resolve inside a **My Notifications** query loop: `{gcb_notification_title}` `{gcb_notification_message}` `{gcb_notification_url}` `{gcb_notification_date}` `{gcb_notification_type}` `{gcb_notification_category}` `{gcb_notification_is_unread}` `{gcb_notification_object_id}` `{gcb_notification_id}`.
 
-**Comments** (the Comments module): inside a **Comments** loop item, `{gcb_comment_author_name}` `{gcb_comment_author_avatar}` `{gcb_comment_content}` `{gcb_comment_date}` `{gcb_comment_date_relative}` `{gcb_comment_permalink}` `{gcb_comment_parent_author_name}` `{gcb_comment_depth}` `{gcb_comment_reply_count}` `{gcb_comment_reaction_total}` `{gcb_comment_my_reaction_name}` `{gcb_comment_my_reaction_icon}` `{gcb_comment_reactors}`; inside a **Comment reactions** item, `{gcb_reaction_name}` `{gcb_reaction_icon}` `{gcb_reaction_count}` `{gcb_reaction_reactors}`; `{gcb_comments_count}` inside the Comments element. The "who reacted" tags are empty unless the site's `comments.reactor_visibility` setting allows it, deliberately.
+**Comments** (the Comments module): inside a **Comments** loop item, `{gcb_comment_author_name}` `{gcb_comment_author_avatar}` `{gcb_comment_content}` `{gcb_comment_date}` `{gcb_comment_date_relative}` `{gcb_comment_permalink}` `{gcb_comment_parent_author_name}` `{gcb_comment_author_badge}` `{gcb_comment_depth}` `{gcb_comment_reply_count}` `{gcb_comment_reaction_total}` `{gcb_comment_my_reaction_name}` `{gcb_comment_my_reaction_icon}` `{gcb_comment_reactors}`; inside a **Comment reactions** item, `{gcb_reaction_name}` `{gcb_reaction_icon}` `{gcb_reaction_count}` `{gcb_reaction_reactors}`; `{gcb_comments_count}` inside the Comments element. The "who reacted" tags are empty unless the site's `comments.reactor_visibility` setting allows it, deliberately.
 
 ---
 
@@ -276,6 +278,7 @@ With the Comments module on, use the **Comments** element (`gcb-comments`). Do n
 * Replies are one flat **Threaded** loop. Indent the looped item with `margin-inline-start: calc(var(--gcb-depth) * 2rem);`, never a loop per level.
 * Reactions show in one of three modes set on the element (All, Primary + picker, Just picker). The reactions themselves are managed by the site owner on **Community Builder › Comment Settings**; no ability writes them. `gcb/comment-settings` reads them.
 * Who may comment, moderation, threading depth and paging come from Settings › Discussion. Don't rebuild them with conditions.
+* A course's teachers and an event's hosts lead the thread: their comments carry a badge (`{gcb_comment_author_badge}`, shown on condition `gcb_comment_author_has_badge`; the default tree has it beside the name), they can delete any comment there (the Delete button's `gcb_comment_can_delete` already allows it), and they are notified about new comments. The badge text is set on Comment Settings › Badges or with `gcb/set-comment-badge`; never hard-code "Teacher" in a template.
 
 Load `gcb-comments` for the loops, tags and conditions.
 
@@ -301,7 +304,7 @@ A generic post-writing ability can usually set `parent` and `menu_order` directl
 | Switch a course's or event's certificate on, set its hours | `gcb/get-certificate-settings` / `gcb/set-certificate-settings` |
 | Choose default certificate templates (site-wide or per post type) | `gcb/set-certificate-defaults` |
 | List, issue, revoke, reinstate or correct certificates | `gcb/list-certificates`, `gcb/issue-certificate`, `gcb/revoke-certificate`, `gcb/reinstate-certificate`, `gcb/reissue-certificate` |
-| How comments and reactions are set up | `gcb/comment-settings` (change its settings with `gcb/update-settings`, `comments.*`) |
+| How comments and reactions are set up | `gcb/comment-settings` (change its settings with `gcb/update-settings`, `comments.*`; badge text with `gcb/set-comment-badge`) |
 | Any suite setting | `gcb/get-settings` / `gcb/update-settings` |
 
 Always read before you write. `get-course-structure` returns current positions; `get-drip-rules` returns the rule types this site accepts, so you never have to guess a field name.

@@ -32,6 +32,7 @@ export const BRICKS_SKILLS = [
 const NOT_SKILLS = new Set([
 	'gcb-notifications-panel', // a removed Bricks element, named so agents stop looking for it
 	'gcb-notification-preferences', // a Bricks element, not a skill
+	'gcb-events-checkin', // the Event Check-in Bricks element, not a skill
 	'gcb-skills-upgrade', 'gcb-skills-update-check', // scripts in this package
 	'grasshopper-community-skills', 'bricks-skills', // repository and marketplace names
 	'bricks-ai', 'bricks-settings-page',

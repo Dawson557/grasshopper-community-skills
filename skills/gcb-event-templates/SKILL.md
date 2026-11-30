@@ -1,6 +1,6 @@
 ---
 name: gcb-event-templates
-description: "Use when building an event page, event single template, events list or calendar-style listing, RSVP or cancel button, waitlist, attendee list, spots-left or sold-out badge, ticket or pass buttons, a festival or conference agenda, recurring event dates or a cancelled badge on a site running Grasshopper's Community Events. Covers the event dynamic tags and meta keys, Event Attendees, Event Waitlist, Event Tickets and My Tickets loops, collections, recurring series, the RSVP and Cancel RSVP form actions, and what must never be shown publicly."
+description: "Use when building an event page, event single template, events list or calendar-style listing, RSVP or cancel button, waitlist, attendee list, spots-left or sold-out badge, ticket or pass buttons, a festival or conference agenda, recurring event dates or a cancelled badge on a site running Grasshopper's Community Events. Covers the event dynamic tags and meta keys, Event Attendees, Event Waitlist, Event Tickets and My Tickets loops, collections, recurring series, the RSVP and Cancel RSVP form actions, the Event Check-in element for front-end check-in, and what must never be shown publicly."
 ---
 
 # Grasshopper's Community Builder: event templates
@@ -53,7 +53,7 @@ Tickets are store products (WooCommerce or SureCart, through Grasshopper's Commu
 
 ## Collections and hosts
 
-A collection (`gcb_event_collection`: a festival, conference, retreat) groups events (sessions); every `{event_*}` tag works on it. Sessions: Posts loop, post type Event, Child of `{post_id}` (or `{event_collection_id}` on a session). Agenda by day: an **Event Collection Days** loop, then a Posts loop with two DATETIME meta clauses on `_gcb_events_start` (`>=` `{collection_day_from}`, `<=` `{collection_day_to}`). On a session, `{event_requires_collection}` and `{event_user_pass_includes}` decide whether to show the RSVP form. Speakers: an **Event Hosts** loop with `{wp_user_*}` tags.
+A collection (`gcb_event_collection`: a festival, conference, retreat) groups events (sessions); every `{event_*}` tag works on it. Sessions: Posts loop, post type Event, Child of `{post_id}` (or `{event_collection_id}` on a session). Agenda by day: an **Event Collection Days** loop, then a Posts loop with two DATETIME meta clauses on `_gcb_events_start` (`>=` `{collection_day_from}`, `<=` `{collection_day_to}`). On a session, `{event_requires_collection}` and `{event_user_pass_includes}` decide whether to show the RSVP form. Speakers: an **Event Hosts** loop with `{wp_user_*}` tags. Hosts also lead the event's comment thread (a Host badge, delete rights, new-comment notifications); that's the Comments element's job, see `gcb-comments`.
 
 ## Attendee loops
 
@@ -65,7 +65,7 @@ Tags inside: `{attendee_name}` `{attendee_avatar}` `{attendee_status}` `{attende
 
 - `{event_user_checkin_qr}` is the viewer's ticket as an inline SVG QR code (`{event_user_checkin_qr:300}` for the size, default 200) in a Basic Text or Rich Text element; `{event_user_checkin_url}` is the link it encodes. Both are empty unless the viewer is confirmed. `{event_user_attendance}` is `attended` / `no_show` / empty, for a "thanks for coming" block.
 - **Ticket tags go only on the attendee's own view** (account page, "my tickets", the event page they're viewing). **Never put them inside an attendee or waitlist loop**: a ticket is a bearer secret for its holder alone.
-- Staff check people in from wp-admin (the door view and its scanner); don't build a front-end check-in page.
+- **Front-end check-in is the Event Check-in element** (`gcb-events-checkin`): scanner, counter, search, promote and walk-ins, for hosts only. On a page of its own it lists each host's events (`?event_id=`); on the Event template it is the door for that event. Never build a check-in page from loops or forms. Style it with its own controls; condition `gcb_events_can_checkin` shows hosts anything else beside it. Point Events > Settings › Hosts check people in on at that page.
 
 **These loops aren't restricted.** Never put `{attendee_email}` or `{attendee_user_id}` on a public template. Gate the whole list with `gcb_has_access` or a login condition when names shouldn't be public.
 
