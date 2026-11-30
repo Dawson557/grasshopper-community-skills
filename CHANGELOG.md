@@ -4,7 +4,7 @@ One short line per change. This package is versioned separately from the plugins
 
 ## Unreleased
 
-* `gcb-member-profile`: the **Update account details** form action for name, email and password (core 2.0.2).
+* `gcb-member-profile`: the **User Profiles** module (was Profile Photos) and its **Update account details** form action for name, email and password (core 2.0.2).
 
 ## 1.0.1
 
