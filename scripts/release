@@ -77,7 +77,7 @@ for script in gcb-skills-upgrade gcb-skills-update-check semver-compare release;
 	fi
 done
 
-run git tag -a "$TAG" -m "Grasshopper Community Skills $TAG"
+run git tag -a "$TAG" -m "Grasshopper's Community Skills $TAG"
 run git push origin main "$TAG"
 
 DIST="${TMPDIR:-/tmp}/gcb-skills-$TAG"
@@ -101,7 +101,7 @@ else
 	printf '%s\n' "$NOTES" > "$NOTES_FILE"
 fi
 # shellcheck disable=SC2086 # ASSETS is a space-separated list of paths without spaces.
-run gh release create "$TAG" --repo "$REPO_SLUG" --verify-tag --title "Grasshopper Community Skills $TAG" --notes-file "$NOTES_FILE" $ASSETS
+run gh release create "$TAG" --repo "$REPO_SLUG" --verify-tag --title "Grasshopper's Community Skills $TAG" --notes-file "$NOTES_FILE" $ASSETS
 
 if [ "$DRY_RUN" = true ]; then
 	say "Dry run: nothing was tagged, pushed or released."

@@ -4,6 +4,7 @@ One short line per change. This package is versioned separately from the plugins
 
 ## 1.0.1
 
+* The name is written Grasshopper's Community Skills.
 * `gcb-certificates` and `gcb-start-here`: `gcb/set-certificate-defaults` (per-post-type default templates), the template order, and certificates issuing in the course's or event's language (core 2.0.1).
 * `gcb-certificates`: the verification page per language (Polylang twins of the Certificate Verification template).
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# Check whether a newer Grasshopper Community Builder skills release is available.
+# Check whether a newer Grasshopper's Community Builder skills release is available.
 
 set -eu
 

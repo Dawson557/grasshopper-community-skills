@@ -1,9 +1,9 @@
 ---
 name: gcb-start-here
-description: "Use when doing any Bricks work on a WordPress site running the Grasshopper Community Builder plugins: courses, lessons, modules, curriculum, events, RSVPs, groups, members, member dashboards, community, paywalls, members-only or restricted content, drip or locked lessons, notifications, comments and reactions, certificates. Load before the first write. Routes to the matching gcb- skill, states the one rule (content lives in posts; templates decide how it looks), and carries the full build guide."
+description: "Use when doing any Bricks work on a WordPress site running the Grasshopper's Community Builder plugins: courses, lessons, modules, curriculum, events, RSVPs, groups, members, member dashboards, community, paywalls, members-only or restricted content, drip or locked lessons, notifications, comments and reactions, certificates. Load before the first write. Routes to the matching gcb- skill, states the one rule (content lives in posts; templates decide how it looks), and carries the full build guide."
 ---
 
-<!-- Generated from Grasshopper Community Builder 2.0.1 includes/AI/start-here.md by bin/sync-start-here. Edit that file, not this one. -->
+<!-- Generated from Grasshopper's Community Builder 2.0.1 includes/AI/start-here.md by bin/sync-start-here. Edit that file, not this one. -->
 
 # Building with the Grasshopper's Community Builder suite
 

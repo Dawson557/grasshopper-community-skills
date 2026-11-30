@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# Upgrade a git checkout of the Grasshopper Community Builder skills to the latest GitHub Release.
+# Upgrade a git checkout of the Grasshopper's Community Builder skills to the latest GitHub Release.
 
 set -eu
 

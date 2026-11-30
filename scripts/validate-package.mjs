@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Validates the Grasshopper Community Builder skills package. Adapted from
+// Validates the Grasshopper's Community Builder skills package. Adapted from
 // codeerhq/bricks-skills scripts/validate-package.mjs (GPL-2.0-or-later).
 //
 // Usage: node scripts/validate-package.mjs [--root <path>]
