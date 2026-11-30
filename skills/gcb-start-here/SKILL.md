@@ -274,7 +274,7 @@ With the Comments module on, use the **Comments** element (`gcb-comments`). Do n
 
 * It arrives as a working thread of ordinary child elements. Restyle or delete them; keep their `data-gcb-comment-*` attributes, which the script relies on.
 * Replies are one flat **Threaded** loop. Indent the looped item with `margin-inline-start: calc(var(--gcb-depth) * 2rem);`, never a loop per level.
-* Reactions show in one of three modes set on the element (All, Primary + picker, Just picker). The reactions themselves are managed by the site owner on **Grasshopper › Comment Settings**; no ability writes them. `gcb/comment-settings` reads them.
+* Reactions show in one of three modes set on the element (All, Primary + picker, Just picker). The reactions themselves are managed by the site owner on **Community Builder › Comment Settings**; no ability writes them. `gcb/comment-settings` reads them.
 * Who may comment, moderation, threading depth and paging come from Settings › Discussion. Don't rebuild them with conditions.
 
 Load `gcb-comments` for the loops, tags and conditions.
