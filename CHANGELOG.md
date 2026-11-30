@@ -4,7 +4,7 @@ One short line per change. This package is versioned separately from the plugins
 
 ## 0.5.0
 
-* Last release of this package. The suite is now Grasshopper Community Builder for Bricks (core 2.0.0) and the skills moved to `grasshopper-community-skills` (`gcb-*`); `bce-skills-update` now installs the new package and removes the `bce-*` skills.
+* Last release of this package. The suite is now Grasshopper's Community Builder (core 2.0.0) and the skills moved to `grasshopper-community-skills` (`gcb-*`); `bce-skills-update` now installs the new package and removes the `bce-*` skills.
 * `bce-course-templates` and `bce-start-here`: modules have no pages unless Courses > Settings > General > Module pages is on (Courses 1.2.0).
 
 ## 0.4.0

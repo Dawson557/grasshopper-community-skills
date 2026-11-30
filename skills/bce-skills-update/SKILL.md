@@ -8,7 +8,7 @@ allowed-tools:
 
 # Bricks Community skills: this package has moved
 
-The Bricks Community plugins are now **Grasshopper Community Builder for Bricks** (core 2.0.0). The skills moved with them: the package is **Grasshopper Community Skills**, released at https://github.com/Dawson557/grasshopper-community-skills, and every skill is `gcb-*` (`gcb-start-here`, `gcb-course-templates`, …) with `{gcb_*}` tags and `gcb/*` abilities. This 0.5.0 release is the last one of the old package; there is nothing newer to fetch here. Updating means installing the new package and removing this one.
+The Bricks Community plugins are now **Grasshopper's Community Builder** (core 2.0.0). The skills moved with them: the package is **Grasshopper's Community Skills**, released at https://github.com/Dawson557/grasshopper-community-skills, and every skill is `gcb-*` (`gcb-start-here`, `gcb-course-templates`, …) with `{gcb_*}` tags and `gcb/*` abilities. This 0.5.0 release is the last one of the old package; there is nothing newer to fetch here. Updating means installing the new package and removing this one.
 
 Tell the user that before you start, then:
 
@@ -51,4 +51,4 @@ if [ -d "$BCE_DIR/.git" ] && [ -z "$(git -C "$BCE_DIR" status --porcelain)" ]; t
 
 4. Tell the user to start a new chat. From then on `gcb-start-here` is the entry point, and the site's `gcb/start-here` ability wins where a skill disagrees with it.
 
-A site still on Bricks Community Extension 1.x keeps working with this package; install the new one only once the site runs Grasshopper Community Builder 2.0.0 or newer.
+A site still on Bricks Community Extension 1.x keeps working with this package; install the new one only once the site runs Grasshopper's Community Builder 2.0.0 or newer.
