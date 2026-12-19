@@ -13,7 +13,7 @@ Don't write a custom dashboard, custom post handlers or REST code. The suite alr
 
 1. One private group, "Site editors". The client's staff are its **admins**, with the **Subscriber** role.
 2. The post types the client manages are ticked under **Group Content**, and the existing posts of those types are handed to the group.
-3. Front-end pages list the group's posts with the **Group posts** loop and change them with **Create / Update / Trash / Restore / Move group post** Form actions.
+3. Front-end pages list the group's posts with the **Group posts** loop and change them with **Create / Update / Trash / Restore group post** Form actions, and put them in order by dragging.
 
 The public site doesn't change: the posts stay ordinary posts, so existing templates and loops keep showing them.
 
@@ -62,9 +62,9 @@ A page per type, each gated to the group's admins. Link them from My Account, wh
 - **Add:** Create group post, Group ID from a hidden field, Post type, Title, Content, Featured image, Taxonomy terms and Custom fields mapped to form fields. Add `gcbDraftButton: true` if the client writes drafts.
 - **Edit:** when `{url_parameter:post}` isn't empty, a Group posts loop with `gcbGroupPostsInclude` `{url_parameter:post}` around an Update group post form with **Fill in current values** on.
 - **Trash:** a Group posts loop with `gcbGroupPostsStatus: ["trash"]` and a Restore form on each row.
-- **Order**, for types where it matters: Order by Menu order, with Up and Down **Move group post** forms. The public loop orders by Menu order, Ascending.
+- **Order**, for types where it matters: Order by Menu order and `gcbReorder: true` (**Reorder by dragging**) on the list. The public loop orders by Menu order, Ascending.
 
-Exact keys, drafts, image removal and ordering conditions: `gcb-group-surfaces`.
+Exact keys, drafts, image removal, ordering and photo galleries: `gcb-group-surfaces`.
 
 - **Custom fields:** a meta key starting with `_` can't be written from a form. Check the key the field plugin really stores. Map choice fields to selects whose options match the stored values.
 - **Loop-row tags in actions:** a tag that belongs to a loop row (`{attendee_id}`, `{ticket_id}`, `{gcb_member_user_id}`) goes in a hidden field, mapped as `{{field_id}}`. Typed straight into an action setting, it finds no row when the form is sent.

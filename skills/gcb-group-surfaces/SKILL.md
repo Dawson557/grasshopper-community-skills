@@ -36,7 +36,7 @@ A dashboard nests them: Groups loop → Group members + Group invitations. Brick
 
 `{gcb_group_id}` `{gcb_group_name}` `{gcb_group_description}` `{gcb_group_visibility}` `{gcb_group_role}` `{gcb_group_member_count}`: the loop's group, or pass an ID (`{gcb_group_name:12}`). Viewer: `{gcb_my_group_ids}` `{gcb_admin_group_ids}` `{gcb_pending_invitation_count}`. Members loop: `{gcb_member_user_id}` `{gcb_member_display_name}` `{gcb_member_joined}` `{gcb_member_role}`. Owned post: `{gcb_owner_group_id}` `{gcb_owner_group_name}`.
 
-For people who manage the post (empty for everyone else): `{gcb_group_post_status}` (*Draft*; `:key` gives `draft`), `{gcb_group_post_deleted_on:M j, Y}` (trash), `{gcb_group_post_position}` (its place in menu order among the group's posts of the same type and parent, from 1, drafts counted) and `{gcb_group_post_count}` (how many share that order).
+For people who manage the post (empty for everyone else): `{gcb_group_post_status}` (*Draft*; `:key` gives `draft`), `{gcb_group_post_deleted_on:M j, Y}` (trash).
 
 - There's **no member email tag**, deliberately. Don't try to add one.
 - A private group's name is empty for non-members. That's privacy, not a bug.
@@ -48,7 +48,7 @@ For people who manage the post (empty for everyone else): `{gcb_group_post_statu
 
 ## Admin actions are Form actions, not abilities
 
-Create / Update / Delete group, **Manage group member** (invite, remove, make admin, demote, cancel invitation), **My group membership** (accept, decline, leave), **Join group**, and Create / Update / Move / Trash / Restore group post.
+Create / Update / Delete group, **Manage group member** (invite, remove, make admin, demote, cancel invitation), **My group membership** (accept, decline, leave), **Join group**, Create / Update / Trash / Restore group post, and Remove / Update gallery image.
 
 - Group ID: a hidden field set to `{gcb_group_id}`, and the action's Group ID `{{that_field}}`. Member target: a hidden field with `{gcb_member_user_id}`.
 - When an ID comes from a field or URL, fill **Restrict to group ID(s)** where offered, or the submission is refused.
@@ -66,14 +66,26 @@ Create / Update / Delete group, **Manage group member** (invite, remove, make ad
 - **Featured image:** `gcbGpuImage` / `gcbGpcImage` is a File field's ID; nothing uploaded keeps the image. To let people remove it, add a Checkbox field with one option ("Remove the current photo") and put its ID in `gcbGpuImageRemove` (Update only). Ticked, the post loses its image, never the media file; an image uploaded in the same submission wins.
 - **Lists:** one Group posts loop per status (`gcbGroupPostsStatus: ["draft"]`), each row with an Edit link and a Trash form; the trash list gets a Restore form (`gcbGprPostId`). Restored posts are drafts. Posts trashed by site staff are never listed for the group.
 
-## Putting posts in order (testimonials, FAQ, gallery)
+## Putting posts in order (testimonials, FAQ)
 
-The order is `menu_order`, so the public page needs nothing special.
+The order is `menu_order`, so the public page needs nothing special. Reordering is dragging, never Up / Down buttons or a form.
 
 - **Readers:** a Posts loop with Include `{gcb_group_post_ids}`, Order by **Menu order**, Order **Ascending**.
-- **Admins:** a Group posts loop with `gcbGroupPostsOrderBy: "menu_order"` and **no Status** (drafts keep their place in the order; a list without them lets a click swap with a hidden row). Each row gets two one-button forms with the **Move group post** action: `gcbGpmPostId: "{post_id}"`, `gcbGpmDirection: "up"` or `"down"` (or `"field"` with `gcbGpmDirectionField` naming a field whose value is `up`/`down`).
-- **Hide Move up on the first row:** a Dynamic data condition, `{gcb_group_post_position}` `!=` `1`. **Move down on the last:** `{gcb_group_post_position}` `!=` `{gcb_group_post_count}`. Put them on the forms inside the row, not on the looped element.
-- A move swaps with the neighbour of the same type, group and parent, then reloads the page. Already first or last does nothing and isn't an error. Unordered posts all have menu order 0 (newest first); the first move numbers them 10, 20, 30.
+- **Admins:** a Group posts loop with `gcbGroupPostsOrderBy: "menu_order"` (not descending) and `gcbReorder: true` (**Reorder by dragging**) on the looping element. Leave **Status** empty so drafts show in their place.
+- Each drop saves at once, with no reload. Mouse, touch (press and hold) and keyboard (Space or Enter to pick up, arrows, Space or Enter to drop, Escape) all work, with nothing to build.
+- **Handle:** give an element in the row the attribute `data-gcb-drag-handle` (`_attributes`). Without one the whole row drags.
+- Only people who manage the posts get draggable rows; nobody else gets the script. Posts are ordered among those of the same type, group and parent. Unordered posts all have menu order 0 (newest first); the first drag numbers them 10, 20, 30.
+
+## Photo galleries on a group post
+
+The gallery is an **ACF Gallery** field or a **Meta Box image** field (`image`, `image_advanced`, `image_upload`) on the post's type; there is no gallery field of ours. Group admins never get the media library.
+
+- **Upload:** on Create or Update group post, a File field with Max. files above 1 and a row in `gcbGpcGalleries` / `gcbGpuGalleries`: `file` (the File field's ID), `field` (`metabox:<field id>` or `acf:<field key>`), and on Update `mode` `add` (default) or `replace`. One file that isn't an image refuses the whole submission; a maximum set on the field itself is honoured.
+- **Readers:** Bricks' own Image Gallery element or image loop on the field.
+- **Admins:** a **Gallery images** loop (`gcb_gallery_images`) with `gcbGalleryPostId` (empty: the current post; `{url_parameter:post}` on an edit page), `gcbGalleryField`, and `gcbReorder: true` to drag photos into order. Tags inside: `{gcb_gallery_image}` (Image element) `{gcb_gallery_image_id}` `{gcb_gallery_image_alt}` `{gcb_gallery_image_caption}` `{gcb_gallery_post_id}`. `{post_id}` is the photo there, not the post.
+- **Remove:** a form per row, action **Remove gallery image**: `gcbGirPostId`, `gcbGirField`, `gcbGirImageId`. Post and image are `{{field_id}}` of hidden fields set to `{gcb_gallery_post_id}` and `{gcb_gallery_image_id}`. The page reloads.
+- **Alt text and caption:** action **Update gallery image**: `gcbGiuPostId`, `gcbGiuField`, `gcbGiuImageId`, `gcbGiuAlt`, `gcbGiuCaption`, the last two `{{field_id}}` of text fields that start with `{gcb_gallery_image_alt}` / `{gcb_gallery_image_caption}`. Both optional.
+- Whether a removed photo's file is deleted is the site owner's setting (Groups & Access > Group Content). On a members-only post the photos go through Protected Files when that module is on.
 
 ## Courses and events the group runs
 

@@ -9,7 +9,8 @@ One short line per change. This package is versioned separately from the plugins
 * `gcb-course-structure`, `gcb-event-templates`, `gcb-group-surfaces` and `gcb-start-here`: courses and events a group runs from the front end (lessons, modules, ordering and drip; event details, repeats, cancelling, attendees and tickets), and the Group posts loop's **Child of** (core 2.2.0, Courses 2.2.0, Events 2.2.0).
 * `gcb-group-surfaces` and `gcb-start-here`: group post drafts, Required to publish, the **Group posts** loop, and restoring trashed posts (core 2.2.0).
 * `gcb-group-surfaces` and `gcb-start-here`: group post types with no public page, such as a group FAQ (core 2.2.0).
-* `gcb-group-surfaces` and `gcb-start-here`: putting group posts in order with **Move group post**, the position tags and the Group posts loop's **Order by**, and removing a featured image (core 2.2.0).
+* `gcb-group-surfaces`, `gcb-course-structure`, `gcb-client-dashboard` and `gcb-start-here`: putting group posts in order with **Reorder by dragging** and the Group posts loop's **Order by**, and removing a featured image (core 2.2.0).
+* `gcb-group-surfaces` and `gcb-start-here`: photo galleries on group posts (the Galleries setting, the **Gallery images** loop, Remove and Update gallery image) (core 2.2.0).
 
 ## 1.1.0
 

@@ -45,7 +45,7 @@ When a group owns the course and **Course** is ticked under Group Content, the g
 
 - **Add a lesson:** Create group post, Post type `gcb_lesson`, Group ID `{gcb_owner_group_id}`, and under its courses settings **Course ID** `gcbGpcCourseId` (a hidden field set to `{post_id}` on the course page) and **Module ID** `gcbGpcModuleId` (a Select with Value:label options on and Options `{course_module_options}`; `{course_lesson_options}` does the same for a drip target). It goes at the end of its module. A module: Post type `gcb_course_module`, Course ID only, after the last module.
 - **Move a lesson to another module:** Update group post, `gcbGpuModuleId` (`0` ungroups). A lesson never changes course from a form.
-- **Reorder:** a Group posts loop **Child of** the course (modules) with a nested one **Child of** `{post_id}` (that module's lessons), Order by Menu order, each row with Move group post Up / Down. A lesson moves within its module, a module within the course.
+- **Reorder:** a Group posts loop **Child of** the course (modules) with a nested one **Child of** `{post_id}` (that module's lessons), both Order by Menu order with `gcbReorder: true` (**Reorder by dragging**). A lesson is dragged within its module, a module within the course; a lesson changes module with the form above, not by dragging.
 - **Drip:** one rule per form, `gcbGpcDrip` / `gcbGpuDrip` = `none`, `delay`, `date`, `after_lesson` or `after_module`, plus `…DripAmount`, `…DripUnit`, `…DripAnchor`, `…DripDate` (a Date picker with time), `…DripTarget` (same course). An item with several rules from wp-admin is refused; change it there. On the course, `gcbGpuSequential` `1` / `0`.
 
 Forms, loops and gating: `gcb-group-surfaces`.
