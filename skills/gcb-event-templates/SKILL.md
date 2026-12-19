@@ -1,6 +1,6 @@
 ---
 name: gcb-event-templates
-description: "Use when building an event page, event single template, events list or calendar-style listing, RSVP or cancel button, waitlist, attendee list, spots-left or sold-out badge, ticket or pass buttons, a festival or conference agenda, recurring event dates or a cancelled badge on a site running Grasshopper's Community Events. Covers the event dynamic tags and meta keys, Event Attendees, Event Waitlist, Event Tickets and My Tickets loops, collections, recurring series, the RSVP and Cancel RSVP form actions, the Event Check-in element for front-end check-in, and what must never be shown publicly."
+description: "Use when building an event page, event single template, events list or calendar-style listing, RSVP or cancel button, waitlist, attendee list, spots-left or sold-out badge, ticket or pass buttons, a festival or conference agenda, recurring event dates or a cancelled badge on a site running Grasshopper's Community Events. Covers the event dynamic tags and meta keys, Event Attendees, Event Waitlist, Event Tickets and My Tickets loops, collections, recurring series, the RSVP and Cancel RSVP form actions, the Event Check-in element for front-end check-in, events a group creates and runs from the front end (details, repeats, cancelling, messaging and managing attendees, linking tickets), and what must never be shown publicly."
 ---
 
 # Grasshopper's Community Builder: event templates
@@ -68,6 +68,15 @@ Tags inside: `{attendee_name}` `{attendee_avatar}` `{attendee_status}` `{attende
 - **Front-end check-in is the Event Check-in element** (`gcb-events-checkin`): scanner, counter, search, promote and walk-ins, for hosts only. On a page of its own it lists each host's events (`?event_id=`); on the Event template it is the door for that event. Never build a check-in page from loops or forms. Style it with its own controls; condition `gcb_events_can_checkin` shows hosts anything else beside it. Point Events > Settings › Hosts check people in on at that page.
 
 **These loops aren't restricted.** Never put `{attendee_email}` or `{attendee_user_id}` on a public template. Gate the whole list with `gcb_has_access` or a login condition when names shouldn't be public.
+
+## Events a group runs
+
+With **Event** ticked under Group Content (it allows Event Collection too, for collections and repeats) and the event or collection owned by a group, its admins create and edit events with Create / Update group post. A session in the group's collection belongs to the group through it.
+
+- **Details:** settings `gcbEvGpc…` (Create) / `gcbEvGpu…` (Update) + `Start`, `End` (Date picker with time), `Timezone`, `Format` (`in_person`, `virtual`, `hybrid`), `Address`, `MapLink`, `MeetingLink`, `Capacity` (refused on a ticketed event), `Collection` (`0` detaches). Each is `{{field_id}}`. A bad value stops the whole form.
+- **Repeat:** `…RepeatFreq` (`daily`, `weekly`, `monthly`, `dates`), `…RepeatEvery`, `…RepeatDays`, `…RepeatMonthly`, `…RepeatUntil` (Y-m-d), `…RepeatDates`. The new dates go in a collection the group owns.
+- **Running it**, for the group's admins and the event's hosts, one small form each: **Cancel or reinstate event date** (`gcb_events_cancel_date`), **Message attendees** (`gcb_events_message_attendees`), **Manage attendee** (`gcb_events_manage_attendee`: `add` a group member by user ID or a guest by name and email; `remove`, `attended`, `no_show`, `clear` with the row from a hidden field set to `{attendee_id}` inside an Event Attendees loop), **Link ticket** (`gcb_events_link_ticket`: a select field with value:label options `{gcb_ticket_item_options}`, the products a site admin assigned to the group) and **Unlink ticket** (`gcb_events_unlink_ticket`, a hidden field set to `{ticket_id}` in an Event Tickets loop). Row tags typed straight into an action setting find no row when the form is sent; always go through a hidden field and `{{field_id}}`.
+- Put these on a page only they see (`gcb_is_group_admin` or the event's hosts); the actions refuse anyone else anyway. Check-in is still the Event Check-in element.
 
 ## Members-only events
 

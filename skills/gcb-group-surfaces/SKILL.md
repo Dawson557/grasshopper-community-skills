@@ -1,6 +1,6 @@
 ---
 name: gcb-group-surfaces
-description: "Use when building a group page, group directory, member dashboard, community area, team or cohort page, group admin tools (invite, remove, promote or demote members, edit or delete a group), a join-group or leave-group button, invitations, or group-owned posts (a group newsletter, a 'post to my group' form) on a site running Grasshopper's Community Builder Groups. Covers the Groups, Group members and Group invitations loops, group tags, group-admin conditions, the group Form actions and the Group Content post forms."
+description: "Use when building a group page, group directory, member dashboard, community area, team or cohort page, group admin tools (invite, remove, promote or demote members, edit or delete a group), a join-group or leave-group button, invitations, or group-owned posts (a group newsletter, a 'post to my group' form, save as draft, a list of drafts or trash, restoring a post, reordering testimonials, a FAQ or a gallery, removing a featured image) on a site running Grasshopper's Community Builder Groups. Covers the Groups, Group members, Group invitations and Group posts loops, group tags, group-admin conditions, the group Form actions and the Group Content post forms."
 ---
 
 # Grasshopper's Community Builder: groups and member dashboards
@@ -14,13 +14,29 @@ description: "Use when building a group page, group directory, member dashboard,
 | **Groups (Grasshopper's Community Builder)** | The viewer's groups: all, admin of, member of, or the **public groups directory** |
 | **Group members (Grasshopper's Community Builder)** | One group's members. Group ID `{gcb_group_id}` when nested in a Groups loop. **Rows only for that group's admins** |
 | **Group invitations (Grasshopper's Community Builder)** | No Group ID: the viewer's own invitations. With one: that group's invitees, for its admins |
-| Posts loop, **Include** `{gcb_group_post_ids}` | A group's posts (inside a Groups loop, or `{gcb_group_post_ids:12}`) |
+| Posts loop, **Include** `{gcb_group_post_ids}` | A group's published posts (inside a Groups loop, or `{gcb_group_post_ids:12}`) |
+| **Group posts (Grasshopper's Community Builder)** | A group's posts in any status, drafts, pending and trash included. **Rows only for that group's admins** |
 
-A dashboard nests them: Groups loop → Group members + Group invitations. Pending (unpublished) group posts can't be looped: Bricks posts loops only return published posts.
+A dashboard nests them: Groups loop → Group members + Group invitations. Bricks' own Posts loop only returns published posts; use Group posts for everything else.
+
+**Group posts settings** (keys on the looped element, beside `query.objectType: "gcb_group_posts"`):
+
+| Key | |
+|---|---|
+| `gcbGroupPostsGroupId` | e.g. `{url_parameter:group}`. Empty inside a Groups loop = that group |
+| `gcbGroupPostsStatus` | e.g. `["draft"]`, `["trash"]`. Empty = every status but trash |
+| `gcbGroupPostsInclude` | Only these post IDs, e.g. `{url_parameter:post}` for an edit page. Filled in but empty lists nothing |
+| `gcbGroupPostsTypes` | Post type slugs, comma-separated |
+| `gcbGroupPostsOrderBy` | `modified` (default), `date`, `title`, `menu_order`, or `include` (as listed in `gcbGroupPostsInclude`) |
+| `gcbGroupPostsOrder` | `ASC` / `DESC`. Empty = newest first for the dates, otherwise ascending |
+| `gcbGroupPostsParent` | **Child of**: a course's lessons and modules, a module's lessons (`{post_id}` in a modules loop), a collection's sessions. They belong to the group through their parent; without Child of, a Group ID lists them among the group's other posts (narrow with `gcbGroupPostsTypes`). Filled in but empty lists nothing |
+| `gcbGroupPostsLimit` | Number of posts. No pagination |
 
 ## Tags
 
 `{gcb_group_id}` `{gcb_group_name}` `{gcb_group_description}` `{gcb_group_visibility}` `{gcb_group_role}` `{gcb_group_member_count}`: the loop's group, or pass an ID (`{gcb_group_name:12}`). Viewer: `{gcb_my_group_ids}` `{gcb_admin_group_ids}` `{gcb_pending_invitation_count}`. Members loop: `{gcb_member_user_id}` `{gcb_member_display_name}` `{gcb_member_joined}` `{gcb_member_role}`. Owned post: `{gcb_owner_group_id}` `{gcb_owner_group_name}`.
+
+For people who manage the post (empty for everyone else): `{gcb_group_post_status}` (*Draft*; `:key` gives `draft`), `{gcb_group_post_deleted_on:M j, Y}` (trash), `{gcb_group_post_position}` (its place in menu order among the group's posts of the same type and parent, from 1, drafts counted) and `{gcb_group_post_count}` (how many share that order).
 
 - There's **no member email tag**, deliberately. Don't try to add one.
 - A private group's name is empty for non-members. That's privacy, not a bug.
@@ -32,14 +48,40 @@ A dashboard nests them: Groups loop → Group members + Group invitations. Pendi
 
 ## Admin actions are Form actions, not abilities
 
-Create / Update / Delete group, **Manage group member** (invite, remove, make admin, demote, cancel invitation), **My group membership** (accept, decline, leave), **Join group**, and Create / Update / Trash group post.
+Create / Update / Delete group, **Manage group member** (invite, remove, make admin, demote, cancel invitation), **My group membership** (accept, decline, leave), **Join group**, and Create / Update / Move / Trash / Restore group post.
 
 - Group ID: a hidden field set to `{gcb_group_id}`, and the action's Group ID `{{that_field}}`. Member target: a hidden field with `{gcb_member_user_id}`.
 - When an ID comes from a field or URL, fill **Restrict to group ID(s)** where offered, or the submission is refused.
 - Gate each form with its condition. The server refuses the wrong person anyway, but a form that always errors is a broken page.
 - Delete group needs a text field where the admin types the group's exact name.
-- Update actions leave empty settings unchanged.
+- Update actions leave empty settings unchanged. Exception: Update group post with **Fill in current values** on, where an emptied field clears the value.
 - Group post types must be enabled under Groups & Access → Group Content first. New posts are Pending by default.
+- A type with no public page (a group FAQ made with Meta Box, say) can be enabled too. List it with a Posts loop (Post type = it, Include `{gcb_group_post_ids}`), showing `{post_title}` and `{post_content}`. It has no page, so never link a row. It notifies the group only if ticked under **Announce when published**.
+
+## Drafts, editing and trash
+
+- **Draft or publish:** on a Create or Update group post form, `gcbDraftButton: true` adds a Save Draft button. The form's own button publishes, or sends for review. Style the second button with its own controls (Group post drafts).
+- **Required only to publish:** `gcbRequiredToPublish: true` on the field, *without* `required` (which applies to drafts too).
+- **Edit page:** a Group posts loop with `gcbGroupPostsInclude` `{url_parameter:post}`, around an Update form with `gcbGpuPrefill: true` and a hidden field `{post_id}` as its Post ID. List every option the post can have in a prefilled select, or saving drops the missing ones.
+- **Featured image:** `gcbGpuImage` / `gcbGpcImage` is a File field's ID; nothing uploaded keeps the image. To let people remove it, add a Checkbox field with one option ("Remove the current photo") and put its ID in `gcbGpuImageRemove` (Update only). Ticked, the post loses its image, never the media file; an image uploaded in the same submission wins.
+- **Lists:** one Group posts loop per status (`gcbGroupPostsStatus: ["draft"]`), each row with an Edit link and a Trash form; the trash list gets a Restore form (`gcbGprPostId`). Restored posts are drafts. Posts trashed by site staff are never listed for the group.
+
+## Putting posts in order (testimonials, FAQ, gallery)
+
+The order is `menu_order`, so the public page needs nothing special.
+
+- **Readers:** a Posts loop with Include `{gcb_group_post_ids}`, Order by **Menu order**, Order **Ascending**.
+- **Admins:** a Group posts loop with `gcbGroupPostsOrderBy: "menu_order"` and **no Status** (drafts keep their place in the order; a list without them lets a click swap with a hidden row). Each row gets two one-button forms with the **Move group post** action: `gcbGpmPostId: "{post_id}"`, `gcbGpmDirection: "up"` or `"down"` (or `"field"` with `gcbGpmDirectionField` naming a field whose value is `up`/`down`).
+- **Hide Move up on the first row:** a Dynamic data condition, `{gcb_group_post_position}` `!=` `1`. **Move down on the last:** `{gcb_group_post_position}` `!=` `{gcb_group_post_count}`. Put them on the forms inside the row, not on the looped element.
+- A move swaps with the neighbour of the same type, group and parent, then reloads the page. Already first or last does nothing and isn't an error. Unordered posts all have menu order 0 (newest first); the first move numbers them 10, 20, 30.
+
+## Courses and events the group runs
+
+A group-owned course or event uses these same forms, with settings the add-ons add: lessons, modules, ordering and drip in `gcb-course-structure`; event details, repeats, cancelling, attendees and tickets in `gcb-event-templates`. Date pickers on group post forms submit `Y-m-d H:i` whatever the site's date format.
+
+## A client dashboard
+
+A developer's client editing site content (services, team, testimonials, courses, events) from the front end, without wp-admin: load `gcb-client-dashboard`. It uses these loops and forms with one private group of site editors.
 
 ## Members' certificates
 

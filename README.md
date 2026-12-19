@@ -77,6 +77,7 @@ Ask your client, in a new chat: *"Without calling any site abilities, list the l
 | **gcb-notifications** | The notification bell, notification loops and preferences. |
 | **gcb-certificates** | My-certificates pages, the Certificate Name form, the verification page and group admins' certificate tools. |
 | **gcb-comments** | Comment threads, replies and reactions, built with the Comments element. |
+| **gcb-client-dashboard** | A front-end dashboard where a developer's client manages site content without wp-admin, through one group of site editors. |
 | **gcb-member-profile** | Front-end profile and account pages that keep working when members are blocked from wp-admin and the REST API. |
 | **gcb-skills-update** | Updating this package. |
 

@@ -2,6 +2,15 @@
 
 One short line per change. This package is versioned separately from the plugins.
 
+## 1.2.0
+
+* `gcb-client-dashboard` (new): a front-end dashboard where a developer's client adds, edits, orders and deletes site content without wp-admin, through one group of site editors; interviews the developer on which content types to include.
+* `gcb-event-templates` and `gcb-start-here`: ticking Event under Group Content allows Event Collection too; loop-row tags go through a hidden field in Form action settings (Events 2.2.0).
+* `gcb-course-structure`, `gcb-event-templates`, `gcb-group-surfaces` and `gcb-start-here`: courses and events a group runs from the front end (lessons, modules, ordering and drip; event details, repeats, cancelling, attendees and tickets), and the Group posts loop's **Child of** (core 2.2.0, Courses 2.2.0, Events 2.2.0).
+* `gcb-group-surfaces` and `gcb-start-here`: group post drafts, Required to publish, the **Group posts** loop, and restoring trashed posts (core 2.2.0).
+* `gcb-group-surfaces` and `gcb-start-here`: group post types with no public page, such as a group FAQ (core 2.2.0).
+* `gcb-group-surfaces` and `gcb-start-here`: putting group posts in order with **Move group post**, the position tags and the Group posts loop's **Order by**, and removing a featured image (core 2.2.0).
+
 ## 1.1.0
 
 * `gcb-member-profile`: the **User Profiles** module (was Profile Photos) and its **Update account details** form action for name, email and password (core 2.1.0).

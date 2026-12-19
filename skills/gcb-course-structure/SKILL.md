@@ -1,6 +1,6 @@
 ---
 name: gcb-course-structure
-description: "Use when changing a course's shape on a site running Grasshopper's Community Courses: add a lesson to a course, move or detach a lesson, reorder lessons, group lessons into modules, ungroup a lesson, reorder modules, or read and set drip rules (unlock lessons in order, open after a delay, on a date, or when an event is recorded). Read with gcb/get-course-structure first, then write with the gcb/set-lesson-*, gcb/set-module-order and gcb/set-drip-rules abilities, never raw parent or menu_order."
+description: "Use when changing a course's shape on a site running Grasshopper's Community Courses: add a lesson to a course, move or detach a lesson, reorder lessons, group lessons into modules, ungroup a lesson, reorder modules, or read and set drip rules (unlock lessons in order, open after a delay, on a date, or when an event is recorded). Also when a group's admins should add, reorder or drip lessons and modules from the front end (a group-run course). Read with gcb/get-course-structure first, then write with the gcb/set-lesson-*, gcb/set-module-order and gcb/set-drip-rules abilities, never raw parent or menu_order."
 ---
 
 # Grasshopper's Community Builder: course structure and drip
@@ -38,5 +38,16 @@ Creating a Module or Lesson post itself is an ordinary post write. Then place it
 - "Unlock lessons in order" needs a way to complete lessons (a Mark lesson complete form or *mark complete on view*), or nothing ever opens.
 - Event keys must match exactly; a typo never errors, it just never opens.
 - A wrong rule locks paying learners out. Confirm with the user before writing.
+
+## A course its group builds from the front end
+
+When a group owns the course and **Course** is ticked under Group Content, the group's admins change its shape with forms, not abilities. Lessons and modules belong to the group through the course.
+
+- **Add a lesson:** Create group post, Post type `gcb_lesson`, Group ID `{gcb_owner_group_id}`, and under its courses settings **Course ID** `gcbGpcCourseId` (a hidden field set to `{post_id}` on the course page) and **Module ID** `gcbGpcModuleId` (a Select with Value:label options on and Options `{course_module_options}`; `{course_lesson_options}` does the same for a drip target). It goes at the end of its module. A module: Post type `gcb_course_module`, Course ID only, after the last module.
+- **Move a lesson to another module:** Update group post, `gcbGpuModuleId` (`0` ungroups). A lesson never changes course from a form.
+- **Reorder:** a Group posts loop **Child of** the course (modules) with a nested one **Child of** `{post_id}` (that module's lessons), Order by Menu order, each row with Move group post Up / Down. A lesson moves within its module, a module within the course.
+- **Drip:** one rule per form, `gcbGpcDrip` / `gcbGpuDrip` = `none`, `delay`, `date`, `after_lesson` or `after_module`, plus `…DripAmount`, `…DripUnit`, `…DripAnchor`, `…DripDate` (a Date picker with time), `…DripTarget` (same course). An item with several rules from wp-admin is refused; change it there. On the course, `gcbGpuSequential` `1` / `0`.
+
+Forms, loops and gating: `gcb-group-surfaces`.
 
 Docs: https://grasshopperweb.agency/lessons/courses-drip-rules/
