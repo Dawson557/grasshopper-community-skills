@@ -1,6 +1,6 @@
 ---
 name: gcb-group-surfaces
-description: "Use when building a group page, group directory, member dashboard, community area, team or cohort page, group admin tools (invite, remove, promote or demote members, edit or delete a group), a join-group or leave-group button, invitations, or group-owned posts (a group newsletter, a 'post to my group' form, save as draft, a list of drafts or trash, restoring a post, reordering testimonials, a FAQ or a gallery, removing a featured image) on a site running Grasshopper's Community Builder Groups. Covers the Groups, Group members, Group invitations and Group posts loops, group tags, group-admin conditions, the group Form actions and the Group Content post forms."
+description: "Use when building a group page, group directory, member dashboard, community area, team or cohort page, group admin tools (invite, remove, promote or demote members, edit or delete a group), a join-group or leave-group button, invitations, or group-owned posts (a group newsletter, a 'post to my group' form, save as draft, a list of drafts or trash, restoring a post, reordering testimonials, a FAQ or a gallery, removing a featured image, linking posts such as volunteers to an event or a shared venue) on a site running Grasshopper's Community Builder Groups. Covers the Groups, Group members, Group invitations and Group posts loops, group tags, group-admin conditions, the group Form actions and the Group Content post forms."
 ---
 
 # Grasshopper's Community Builder: groups and member dashboards
@@ -48,7 +48,7 @@ For people who manage the post (empty for everyone else): `{gcb_group_post_statu
 
 ## Admin actions are Form actions, not abilities
 
-Create / Update / Delete group, **Manage group member** (invite, remove, make admin, demote, cancel invitation), **My group membership** (accept, decline, leave), **Join group**, Create / Update / Trash / Restore group post, and Remove / Update gallery image.
+Create / Update / Delete group, **Manage group member** (invite, remove, make admin, demote, cancel invitation), **My group membership** (accept, decline, leave), **Join group**, Create / Update / Trash / Restore group post, Remove / Update gallery image, and Connect / Disconnect posts.
 
 - Group ID: a hidden field set to `{gcb_group_id}`, and the action's Group ID `{{that_field}}`. Member target: a hidden field with `{gcb_member_user_id}`.
 - When an ID comes from a field or URL, fill **Restrict to group ID(s)** where offered, or the submission is refused.
@@ -86,6 +86,16 @@ The gallery is an **ACF Gallery** field or a **Meta Box image** field (`image`, 
 - **Remove:** a form per row, action **Remove gallery image**: `gcbGirPostId`, `gcbGirField`, `gcbGirImageId`. Post and image are `{{field_id}}` of hidden fields set to `{gcb_gallery_post_id}` and `{gcb_gallery_image_id}`. The page reloads.
 - **Alt text and caption:** action **Update gallery image**: `gcbGiuPostId`, `gcbGiuField`, `gcbGiuImageId`, `gcbGiuAlt`, `gcbGiuCaption`, the last two `{{field_id}}` of text fields that start with `{gcb_gallery_image_alt}` / `{gcb_gallery_image_caption}`. Both optional.
 - Whether a removed photo's file is deleted is the site owner's setting (Groups & Access > Group Content). On a members-only post the photos go through Protected Files when that module is on.
+
+## Linking posts
+
+A group admin links their group's post to other posts: volunteers to an event, a venue everyone shares. The link is an **MB Relationships** relationship, a **Meta Box Post** field or an **ACF Relationship** field; there is no link field of ours. Field keys: `mb_relationship:<relationship id>:<from|to>` (the side the group's post is on), `metabox:<field id>`, `acf:<field key>`.
+
+- **Picker:** on Create or Update group post, a Checkbox field (Select or Radio for a field holding one post) with `valueLabelOptions: true` and options `{gcb_relationship_options:<field key>}` (the owning group's published posts) or `{gcb_relationship_options:<field key>:any}` (any published post). On a Create page outside a Groups loop, add the group ID: `{gcb_relationship_options:<field key>:12}`. Then a row in `gcbGpcRelationships` / `gcbGpuRelationships`: `field`, `value` (`{{field_id}}` of the picker), `scope` (`group` default, or `any`; match the tag).
+- **Update:** with `gcbGpuPrefill: true` the picker shows current links ticked and replaces them. Without it, ticked posts are only added. Links to posts that aren't offered (a draft, one a site admin linked) are always kept. One post that can't be linked refuses the whole submission.
+- **One at a time** (an Assign button on each card of a loop): action **Connect posts** (`gcbLncPostId`: the group's post; `gcbLncField`; `gcbLncTargetId`: `{{field_id}}` of a hidden field set to `{post_id}`; `gcbLncScope`) and **Disconnect posts** (`gcbLndPostId`, `gcbLndField`, `gcbLndTargetId`). The page reloads. Put Disconnect in a loop of the linked posts and Connect in a loop of the choices; there is no "is connected" condition, and connecting twice does nothing.
+- **Readers:** Bricks' own query loops on the relationship or field.
+- Only published posts the admin can read are offered, and only the group's own post is written. A two-way ACF field also writes the other post, so it only links posts the group manages.
 
 ## Courses and events the group runs
 

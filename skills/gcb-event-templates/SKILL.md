@@ -1,6 +1,6 @@
 ---
 name: gcb-event-templates
-description: "Use when building an event page, event single template, events list or calendar-style listing, RSVP or cancel button, waitlist, attendee list, spots-left or sold-out badge, ticket or pass buttons, a festival or conference agenda, recurring event dates or a cancelled badge on a site running Grasshopper's Community Events. Covers the event dynamic tags and meta keys, Event Attendees, Event Waitlist, Event Tickets and My Tickets loops, collections, recurring series, the RSVP and Cancel RSVP form actions, the Event Check-in element for front-end check-in, events a group creates and runs from the front end (details, repeats, cancelling, messaging and managing attendees, linking tickets), and what must never be shown publicly."
+description: "Use when building an event page, event single template, events list or calendar-style listing, RSVP or cancel button, waitlist, attendee list, spots-left or sold-out badge, ticket or pass buttons, a festival or conference agenda, recurring event dates or a cancelled badge on a site running Grasshopper's Community Events. Covers the event dynamic tags and meta keys, Event Attendees, Event Waitlist, Event Tickets and My Tickets loops, collections, recurring series, the RSVP and Cancel RSVP form actions (also joining a sold-out ticket's waitlist), how to set up ticket products (tiers as variations, ticket types as separate products), the Event Check-in element for front-end check-in, events a group creates and runs from the front end (details, repeats, cancelling, messaging and managing attendees, linking tickets), and what must never be shown publicly."
 ---
 
 # Grasshopper's Community Builder: event templates
@@ -40,7 +40,7 @@ A recurring event is a series of ordinary events, one per date, in one collectio
 - Show the RSVP form when `{event_user_status}` is empty; relabel "Join the waitlist" on `{event_is_full}`.
 - Show "You're confirmed" plus the cancel form on `{event_user_is_confirmed}`; the queue position on `{event_user_is_waitlisted}`.
 - Guests: only on events not restricted by Content Locking. Add Guest name and Guest email fields and map them.
-- A festival session that sells its own tickets still takes free RSVPs from pass holders: show the RSVP form on `{event_user_can_rsvp}` not empty, and the buy buttons on `{event_is_ticketed}` not empty with `{event_user_pass_includes}` empty. A pass holder gets "This event is full." once the ticket stock is gone.
+- A festival session that sells its own tickets still takes free RSVPs from pass holders: show the RSVP form on `{event_user_can_rsvp}` not empty, and the buy buttons on `{event_is_ticketed}` not empty with `{event_user_pass_includes}` empty. Once the ticket stock is gone a pass holder is waitlisted and confirmed automatically, before any ticket offer, when a seat comes back.
 
 ## Tickets
 
@@ -48,7 +48,9 @@ Tickets are store products (WooCommerce or SureCart, through Grasshopper's Commu
 
 - Show the RSVP form when `{event_is_ticketed}` is empty, buy buttons when it isn't. `{event_ticket_url}` links the first ticket on sale; `{event_tickets_from_price}` is "from $25".
 - Several tickets: an **Event Tickets** loop (On sale only, if wanted) with `{ticket_name}` `{ticket_price}` `{ticket_remaining}` `{ticket_is_sold_out}` `{ticket_is_on_sale}` `{ticket_sales_end}` `{ticket_buy_url}`.
-- `{event_spots_remaining}` and `{event_is_full}` follow the tickets' stock, so a sold-out badge works unchanged.
+- `{event_spots_remaining}` and `{event_is_full}` follow the tickets' stock, so a sold-out badge works unchanged. Seats held for a waitlist are not counted as buyable.
+- **Product setup.** Price tiers of one kind of seat (sliding scale, pay-what-you-can, early/standard) are **variations of one product**, linked as one ticket: they share one stock and one waitlist, and a held seat can be bought at any tier. Different kinds of ticket (Regular vs VIP, Day pass vs Weekend pass) are **separate products**, one ticket each: each has its own stock and its own waitlist, so VIP can sell out and queue while Regular still sells.
+- **Waitlists on paid events.** Each sold-out ticket has its own waitlist; a seat that comes back is held for the first person, who gets a private buy link (notification or email) for a few hours. In the Event Tickets loop: a Form with **RSVP to event** and **Ticket ID** `{ticket_id}` (no Event ID), button "Join the waitlist", shown on `{ticket_waitlist_open}` not empty (guests need Guest name and Guest email fields; they must check out with that email); a Cancel RSVP form with **Ticket ID** `{ticket_id}` shown on `{ticket_user_is_waitlisted}`; "You're #`{ticket_user_waitlist_position}`"; and a Button to `{ticket_user_offer_url}` with "Held for you until `{ticket_user_offer_expires}`", shown when the URL is not empty. `{ticket_waitlist_count}` counts the queue. To list a ticket's waitlist, set the Event Waitlist loop's **Ticket ID** to `{ticket_id}` (`pass` for pass holders). Don't build a buy flow for held seats: the store's checkout refuses a held seat to anyone else.
 - A buyer of several seats has one ticket each: a **My Tickets** loop lists the viewer's own, with `{attendee_checkin_qr}` per seat. Viewer's own page only.
 
 ## Collections and hosts
@@ -57,7 +59,7 @@ A collection (`gcb_event_collection`: a festival, conference, retreat) groups ev
 
 ## Attendee loops
 
-Query types **Event Attendees** and **Event Waitlist** (Event ID empty = current event). Keep the waitlist on queue order, ascending.
+Query types **Event Attendees** and **Event Waitlist** (Event ID empty = current event). Keep the waitlist on queue order, ascending. On a ticketed event the waitlist loop's **Ticket ID** picks one ticket's queue (empty = every queue, positions per queue).
 
 Tags inside: `{attendee_name}` `{attendee_avatar}` `{attendee_status}` `{attendee_position}` `{attendee_date}` `{attendee_is_guest}` `{attendee_source}` ("RSVP" or "Ticket (WooCommerce)") `{attendee_ticket_name}` `{attendee_attendance}` (`attended` / `no_show` / empty; organizer-only pages).
 

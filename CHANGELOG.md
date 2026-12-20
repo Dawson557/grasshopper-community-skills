@@ -2,6 +2,11 @@
 
 One short line per change. This package is versioned separately from the plugins.
 
+## 1.3.0
+
+* `gcb-event-templates` and `gcb-start-here`: waitlists on paid events (Join and Leave forms with **Ticket ID**, held-seat tags, the waitlist loop's **Ticket ID**), and setting up ticket products: price tiers as variations of one product, ticket types such as Regular and VIP as separate products (Events 2.2.0).
+* `gcb-group-surfaces` and `gcb-start-here`: linking group posts to other posts (the Relationships picker, `{gcb_relationship_options}`, Connect and Disconnect posts) (core 2.2.0).
+
 ## 1.2.0
 
 * `gcb-client-dashboard` (new): a front-end dashboard where a developer's client adds, edits, orders and deletes site content without wp-admin, through one group of site editors; interviews the developer on which content types to include.
