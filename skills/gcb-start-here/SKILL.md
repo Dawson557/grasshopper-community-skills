@@ -236,7 +236,7 @@ Inside an **Event Attendees** or **Event Waitlist** loop: `{attendee_name}` `{at
 
 **A course's lessons that are in no module:** a Lesson loop outside the module loop, **Include** `{course_ungrouped_lesson_ids}`, Order By **Post include order**. Hide the section when `{course_ungrouped_lesson_count}` is `0`.
 
-**"My courses":** Query Loop over Course with **Include** set to `{gcb_accessible_course_ids}`.
+**"My courses":** Query Loop over Course with **Include** set to `{gcb_accessible_gcb_course_ids}`.
 
 **A member's certificates:** Query type **My Certificates (Grasshopper's Community Builder)**, always the viewer's own. **A group's certificates** for its admins: **Group certificates (Grasshopper's Community Builder)** with Group ID `{gcb_group_id}`; its tools are Form actions (Revoke / Reinstate / Reissue / Issue certificate). Load `gcb-certificates`.
 

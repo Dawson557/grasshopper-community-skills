@@ -29,7 +29,7 @@ A lesson's words go in a **Lesson post's body**, never in a Bricks element or a 
 | **A module's lessons** | Inside the module loop: post type Lesson, **Child of** `{module_id}`. Inside a module loop `{module_id}` is the module being looped |
 | Lessons in no module | Outside the module loop: Lesson, **Include** `{course_ungrouped_lesson_ids}`, Order By **Post include order**. Hide when `{course_ungrouped_lesson_count}` is `0` |
 | Open lessons only | Lesson, **Include** `{course_available_lesson_ids}`, Order By **Post include order** |
-| "My courses" | Course, **Include** `{gcb_accessible_course_ids}` |
+| "My courses" | Course, **Include** `{gcb_accessible_gcb_course_ids}` |
 
 Silent failures:
 - **Child of `{course_id}` or `{post_id}` inside a module loop** lists every lesson of the course under every module.

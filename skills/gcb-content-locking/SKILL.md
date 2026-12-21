@@ -42,7 +42,7 @@ A template type that renders automatically on locked posts, only for visitors wi
 
 ## Lists and forms
 
-- Only what the viewer can open: Query Loop **Include** `{gcb_accessible_<post_type>_ids}`, e.g. `{gcb_accessible_course_ids}`. Faster than a condition on each item.
+- Only what the viewer can open: Query Loop **Include** `{gcb_accessible_<post_type>_ids}`, e.g. `{gcb_accessible_gcb_course_ids}`. Faster than a condition on each item.
 - **Grant content access** form action: Post ID(s) and/or Post type(s). If either uses dynamic data, fill **Restrict to…** or the submission is refused.
 - Lessons follow their course. Lock the course, not the lesson.
 - Uploaded files stay public by URL. Use Protected Files for documents.
