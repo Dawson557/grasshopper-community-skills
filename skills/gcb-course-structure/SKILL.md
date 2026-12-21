@@ -1,6 +1,6 @@
 ---
 name: gcb-course-structure
-description: "Use when changing a course's shape on a site running Grasshopper's Community Courses: add a lesson to a course, move or detach a lesson, reorder lessons, group lessons into modules, ungroup a lesson, reorder modules, or read and set drip rules (unlock lessons in order, open after a delay, on a date, or when an event is recorded). Also when a group's admins should add, reorder or drip lessons and modules from the front end (a group-run course). Read with gcb/get-course-structure first, then write with the gcb/set-lesson-*, gcb/set-module-order and gcb/set-drip-rules abilities, never raw parent or menu_order."
+description: "Use when changing a course's shape on a site running Grasshopper's Community Courses: add a lesson to a course, move or detach a lesson, reorder lessons, group lessons into modules, ungroup a lesson, reorder modules, or read and set drip rules (unlock lessons in order, open after a delay, on a date, or when an event is recorded). Also when a group's admins should add, reorder or drip lessons and modules from the front end (a group-run course). Also for creating lessons and modules, and translating a course on a Polylang site. Read with gcb/get-course-structure first, then write with gcb/create-lesson, gcb/create-module, the gcb/set-lesson-*, gcb/set-module-order and gcb/set-drip-rules abilities, never raw parent or menu_order."
 ---
 
 # Grasshopper's Community Builder: course structure and drip
@@ -14,13 +14,15 @@ Don't set `parent` or `menu_order` with a generic post ability. It skips the cac
 | To | Call |
 |---|---|
 | See the shape first (always) | `gcb/get-course-structure` |
+| Add a lesson (title, body, module, position) / a module | `gcb/create-lesson` / `gcb/create-module` |
 | Put a lesson in a course / detach it | `gcb/set-lesson-course` |
 | Position a lesson | `gcb/set-lesson-order` |
 | Put a lesson in a module / ungroup it | `gcb/set-lesson-module` |
 | Reorder modules | `gcb/set-module-order` |
 | Drip rules | `gcb/get-drip-rules`, then `gcb/set-drip-rules` |
+| Translate a whole course (Polylang) | `gcb/translate-course` |
 
-Creating a Module or Lesson post itself is an ordinary post write. Then place it with the abilities above.
+New lessons start as drafts, new modules published (as on the course screen); pass `status` to change that. The lesson's words go in `content`, never in a template.
 
 ## Gotchas
 
@@ -30,6 +32,16 @@ Creating a Module or Lesson post itself is an ordinary post write. Then place it
 - Draft or trashed modules don't count: their lessons read as ungrouped.
 - Deleting a module never deletes its lessons.
 - On a multilingual site, trashing or deleting a course, module or lesson does the same to its translations (every language goes together); the lessons themselves are per language, their progress is shared. To remove one language only, unlink it in Polylang's Languages box first.
+
+## Multilingual sites (Polylang)
+
+Each translation of a course has its own modules, lessons, order and drip rules; progress, the drip clock, teachers, certificates and access are shared. Every post the abilities return carries `lang` and `translations` (language => ID).
+
+- **Read one language:** `gcb/get-course-structure` with `lang` reads the course's translation in that language (any translation's ID works).
+- **Write in one language:** `gcb/create-lesson` / `gcb/create-module` with `lang` create in the course's translation in that language; without it, in the course's own. A `moduleId` from another language means that module's translation.
+- **Translate a course:** `gcb/translate-course` with `lang` makes the course, its modules and lessons as drafts linked to the originals, titles and content still in the original language: then rewrite each one's title and content. Running it again adds only what's missing.
+- **Link posts made separately:** `gcb/link-translations` with `{"en": 12, "fr": 34}`; link the lessons and modules too, pair by pair.
+- A lesson can't go in a course in another language (`gcb/set-lesson-course` refuses). Change structure in each language: reordering the English course leaves the French one as it is.
 
 ## Drip
 

@@ -5,6 +5,8 @@ One short line per change. This package is versioned separately from the plugins
 ## Unreleased
 
 * `gcb-start-here`, `gcb-group-surfaces`, `gcb-client-dashboard`, `gcb-course-structure`: on multilingual sites a post and its translations are one post; trashing, restoring or deleting any translation does the same to every language (core 2.3).
+* `gcb-start-here`, `gcb-course-templates`, `gcb-event-templates`, `gcb-group-surfaces`, `gcb-frontend-build`: building multilingual sites: a template twin per language, what translations share, how loops behave on `/fr/`, checking each language and a language switcher in headers (core, Courses and Events 2.3).
+* `gcb-course-structure` and `gcb-start-here`: creating lessons and modules with `gcb/create-lesson` and `gcb/create-module`, `lang` on the course abilities, and translating a course or collection (`gcb/translate-course`, `gcb/translate-collection`, `gcb/translate-event`, `gcb/link-translations`) (core, Courses and Events 2.3).
 
 ## 1.3.0
 

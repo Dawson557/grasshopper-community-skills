@@ -67,6 +67,14 @@ Create / Update / Delete group, **Manage group member** (invite, remove, make ad
 - **Lists:** one Group posts loop per status (`gcbGroupPostsStatus: ["draft"]`), each row with an Edit link and a Trash form; the trash list gets a Restore form (`gcbGprPostId`). Restored posts are drafts. Posts trashed by site staff are never listed for the group.
 - **Multilingual sites:** a post and its translations are one post. The Trash form trashes every language, Restore brings every language back as drafts, and Delete group trashes the translations of the posts it trashes. The form's message says "in every language" when translations went along. To remove one language only, the site owner unlinks it in Polylang's Languages box first.
 
+## Multilingual sites (Polylang)
+
+- **One twin per language** of every dashboard page and template: Bricks only uses a template in the page's language, and a French dashboard page is its own page with its own forms.
+- **The group owns every translation.** Its admins edit each language from the dashboard. The site owner sets the owning group on the default-language post (`gcb/set-post-owner-group` takes any translation).
+- **A post made from a form is in the page's language** (a lesson or session: its course's or collection's). It isn't linked to the other language: the site owner links it in Polylang's Languages box, or an agent with `gcb/link-translations`.
+- **Loops:** `{gcb_group_post_ids}` in a Posts loop follows the page's language. The **Group posts** loop doesn't: it lists every translation as its own row, so a dashboard shows the English and the French post side by side. Editing a row changes that language only; trashing or restoring it does every language.
+- Group names and descriptions have a field per language (set by the site owner); group tags read the page's language.
+
 ## Putting posts in order (testimonials, FAQ)
 
 The order is `menu_order`, so the public page needs nothing special. Reordering is dragging, never Up / Down buttons or a form.

@@ -294,6 +294,7 @@ A generic post-writing ability can usually set `parent` and `menu_order` directl
 | To do this | Call |
 |---|---|
 | See a course's shape before changing it | `gcb/get-course-structure` |
+| Add a lesson or a module to a course | `gcb/create-lesson` / `gcb/create-module` |
 | Put a lesson in a course / detach it | `gcb/set-lesson-course` |
 | Position a lesson | `gcb/set-lesson-order` |
 | Group a lesson under a module | `gcb/set-lesson-module` |
@@ -309,6 +310,8 @@ A generic post-writing ability can usually set `parent` and `menu_order` directl
 | List, issue, revoke, reinstate or correct certificates | `gcb/list-certificates`, `gcb/issue-certificate`, `gcb/revoke-certificate`, `gcb/reinstate-certificate`, `gcb/reissue-certificate` |
 | How comments and reactions are set up | `gcb/comment-settings` (change its settings with `gcb/update-settings`, `comments.*`; badge text with `gcb/set-comment-badge`) |
 | Any suite setting | `gcb/get-settings` / `gcb/update-settings` |
+| Translate a course, a collection or one event (Polylang) | `gcb/translate-course`, `gcb/translate-collection`, `gcb/translate-event` |
+| Link existing posts as translations of each other (Polylang) | `gcb/link-translations` |
 
 Always read before you write. `get-course-structure` returns current positions; `get-drip-rules` returns the rule types this site accepts, so you never have to guess a field name.
 
@@ -328,9 +331,23 @@ Always read before you write. `get-course-structure` returns current positions; 
 
 **Bricks' `postTypes` global setting gates the builder only.** It does not control whether a template renders for a post type. Adding a CPT there will not fix a rendering problem, and removing one will not cause it.
 
-**On a multilingual (Polylang) site, a post and its translations are one post.** Trashing, restoring or deleting any translation does the same to every language, whoever does it (wp-admin, a front-end Trash form, deleting a group, an ability, your own script or test cleanup). To remove one language only, unlink it in Polylang's Languages box first. Seats, attendees, progress, access, teachers, hosts and comments live on the default-language version and every translation shows them; only the lessons, sessions and text are per language. Untranslated content behaves as usual.
-
 **Abilities can be switched off.** Everything in section 6 has an individual toggle at **Grasshopper → Settings → AI**, plus a master switch. If a call comes back saying the ability is switched off for this site, that is a deliberate choice by the site owner — report it, name the screen, and do not look for another route to the same write.
+
+---
+
+## 8a. Multilingual sites (Polylang)
+
+Applies when the abilities return `lang` on posts. Untranslated content behaves as usual.
+
+**A post and its translations are one post.** Seats, attendees, tickets, progress, drip clock, certificates, access, teachers, hosts and comments live on the default-language version and every translation shows them; only the text, and a course's lessons or a collection's sessions, are per language. Trashing, restoring or deleting any translation does the same to every language, whoever does it (wp-admin, a front-end Trash form, deleting a group, an ability, your own script or test cleanup). To remove one language only, unlink it in Polylang's Languages box first.
+
+**Every Bricks template needs a twin in each language.** Bricks only picks templates in the page's language: a French lesson with no French Lesson template renders without it, and a French page with no French header has no header. After building or changing a template, make or update its translation (Polylang's Languages box on the template copies the Bricks content; `gcb/link-translations` links an existing copy). The same goes for headers, footers and Restricted Content templates.
+
+**Loops follow the page's language.** On `/fr/` a Posts loop lists French posts (a course's modules and lessons, a collection's sessions, `{gcb_group_post_ids}`), and My Tickets shows each ticket's event in the page's language. Don't add a language filter or hard-code IDs from one language. The exception is the **Group posts** loop, a management list: it lists every translation as its own row.
+
+**Settings text has per-language fields.** Notification categories, automatic notification wording, group names and descriptions, comment badges and reactions, certificate templates and Events notices each have a field per language under the main one; an empty field falls back to the main text. Fill those in; never put another language's wording in a template.
+
+**Abilities take `lang`.** `gcb/create-lesson` and `gcb/create-module` write in the course's language, or in `lang` (into the course's translation in that language). `gcb/get-course-structure` with `lang` reads that translation. Make a whole translation with `gcb/translate-course` or `gcb/translate-collection` (drafts, titles left for translating; running again adds only what's missing), and link posts made separately with `gcb/link-translations`. A lesson can't be moved into a course in another language.
 
 ---
 
@@ -344,5 +361,6 @@ Always read before you write. `get-course-structure` returns current positions; 
 6. Lists are **query loops**, not enumerated elements.
 7. You viewed the page **logged out** — or in a private window — and the locked state actually locks *and* the offer actually shows.
 8. Nothing in the template contains copy belonging to one specific lesson.
+9. On a multilingual site, every template you touched has its twin in each language, and you checked the page in each language.
 
 If you cannot verify item 7, say so plainly rather than reporting the build as finished.

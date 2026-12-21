@@ -43,6 +43,8 @@ Loop mechanics: load `bricks-query-loops`. The two that break most builds:
 
 Tags and scope: load `bricks-dynamic-data`, and confirm this site's tags with `bricks/list-dynamic-data-tags`. The suite's own loops and tags are in the matching `gcb-` skill.
 
+**Multilingual (Polylang) sites:** put a language switcher in every header (Bricks' **Language switcher** element, `polylang-language-switcher`), in each language's header twin. Links to pages go through dynamic data or a menu, never a typed `/english-slug/`, which the French header would keep.
+
 ## 3. Verify the rendered frontend
 
 A successful write means the JSON was accepted, not that the page looks right. Load `bricks-browser-verify`:
@@ -52,6 +54,7 @@ A successful write means the JSON was accepted, not that the page looks right. L
 3. **View gated pages logged out as well.** Editors bypass drip and see every locked post, so your own view proves nothing about a learner's.
 4. If a screenshot looks unchanged after a write, suspect a page cache before concluding the write failed.
 5. Fix, then re-verify.
+6. **On a multilingual site, verify every language.** Open the page's translation (`/fr/…`) too: Bricks only uses templates in the page's language, so a template with no twin there leaves that page without it (no header, a bare lesson). Make or update the twin, then check again.
 
 ## Done means
 
@@ -61,4 +64,5 @@ A successful write means the JSON was accepted, not that the page looks right. L
 - [ ] Loop elements are cells inside a non-looping parent
 - [ ] Checked on the frontend at desktop and narrow widths
 - [ ] Gated surfaces checked logged out
+- [ ] Multilingual site: every template touched has its twin, each language checked, headers carry a language switcher
 - [ ] The report says what was verified, not only what was written

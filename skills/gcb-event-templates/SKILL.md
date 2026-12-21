@@ -80,6 +80,13 @@ With **Event** ticked under Group Content (it allows Event Collection too, for c
 - **Running it**, for the group's admins and the event's hosts, one small form each: **Cancel or reinstate event date** (`gcb_events_cancel_date`), **Message attendees** (`gcb_events_message_attendees`), **Manage attendee** (`gcb_events_manage_attendee`: `add` a group member by user ID or a guest by name and email; `remove`, `attended`, `no_show`, `clear` with the row from a hidden field set to `{attendee_id}` inside an Event Attendees loop), **Link ticket** (`gcb_events_link_ticket`: a select field with value:label options `{gcb_ticket_item_options}`, the products a site admin assigned to the group) and **Unlink ticket** (`gcb_events_unlink_ticket`, a hidden field set to `{ticket_id}` in an Event Tickets loop). Row tags typed straight into an action setting find no row when the form is sent; always go through a hidden field and `{{field_id}}`.
 - Put these on a page only they see (`gcb_is_group_admin` or the event's hosts); the actions refuse anyone else anyway. Check-in is still the Event Check-in element.
 
+## Multilingual sites (Polylang)
+
+- **One twin per language** of the Event template (and any collection or check-in page template): Bricks only uses a template in the page's language.
+- **An event and its translations are one event.** Capacity, spots left, attendees, the waitlist, tickets, check-ins, hosts, cancelling and comments are shared: an RSVP on `/fr/` takes a seat of the English event, and the attendee and waitlist loops show the same people on both. Dates, times, format and links are kept the same on every translation; the title, content and address text are per language. Ticket names have a field per language.
+- **A collection's translation has its own sessions** (each a translation of an English one), so a sessions loop Child of `{post_id}` lists the French ones on `/fr/`. An events list (Posts loop) lists the page's language.
+- Members' language: My Tickets shows each ticket's event in the page's language; the Event Check-in door opens a French event on the French check-in page.
+
 ## Members-only events
 
 Lock with Content Locking (load `gcb-content-locking`). A locked event refuses RSVPs from people without access. Its offer can use `{event_start}` and `{event_spots_remaining}`.

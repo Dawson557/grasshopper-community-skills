@@ -68,10 +68,18 @@ Set on the course's edit screen (Course Settings › Teachers), never in a templ
 - **Enroll in course** starts the drip clock. **Record course event** and **Unlock course content** exist too.
 - When an action's ID comes from `{{field_id}}`, fill its "Restrict to…" setting or the submission is refused.
 
+## Multilingual sites (Polylang)
+
+- **One twin per language** of every Course, Module, Lesson and Restricted Content template: Bricks only uses a template in the page's language. Change both when you change one.
+- **Each translation has its own modules and lessons**, so the loops above need nothing: on `/fr/` they list the French course's. Drip rules are per translation too.
+- **Shared with the default-language course:** progress (the progress tags, checkmarks, `gcb_lesson_complete`, `gcb_course_complete`), the drip clock, teachers (the Course Teachers loop), certificates, access and comments. Finishing a French lesson completes its English one. `{course_resume_url}` gives the lesson in the page's language.
+- "Courses I teach" (meta query on `_gcb_course_teacher`) matches the default-language courses only: teachers are stored there.
+
 ## Before you're done
 
 - Lesson text is in the post; the template uses Post Content; both drip containers exist.
 - Lists are loops; module lessons use Child of `{module_id}`.
 - Viewed **logged out** or as a learner. Editors bypass drip.
+- On a multilingual site, every template has its twin and you viewed a lesson in each language.
 
 Docs: https://grasshopperweb.agency/lessons/courses-module-loops/ · https://grasshopperweb.agency/lessons/courses-drip-lesson-templates/
