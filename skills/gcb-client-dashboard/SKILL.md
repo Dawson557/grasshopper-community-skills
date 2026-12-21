@@ -61,7 +61,7 @@ A page per type, each gated to the group's admins. Link them from My Account, wh
 - **List:** a Group posts loop, `gcbGroupPostsTypes` the type. Each row gets an Edit link (`?post={post_id}`) and a Trash form. Drafts and posts awaiting review show here too, with `{gcb_group_post_status}`.
 - **Add:** Create group post, Group ID from a hidden field, Post type, Title, Content, Featured image, Taxonomy terms and Custom fields mapped to form fields. Add `gcbDraftButton: true` if the client writes drafts.
 - **Edit:** when `{url_parameter:post}` isn't empty, a Group posts loop with `gcbGroupPostsInclude` `{url_parameter:post}` around an Update group post form with **Fill in current values** on.
-- **Trash:** a Group posts loop with `gcbGroupPostsStatus: ["trash"]` and a Restore form on each row.
+- **Trash:** a Group posts loop with `gcbGroupPostsStatus: ["trash"]` and a Restore form on each row. On a multilingual site, trashing or restoring a post does the same to every language; tell the developer, so their client isn't surprised.
 - **Order**, for types where it matters: Order by Menu order and `gcbReorder: true` (**Reorder by dragging**) on the list. The public loop orders by Menu order, Ascending.
 
 Exact keys, drafts, image removal, ordering and photo galleries: `gcb-group-surfaces`.

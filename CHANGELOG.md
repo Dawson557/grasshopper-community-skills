@@ -2,6 +2,10 @@
 
 One short line per change. This package is versioned separately from the plugins.
 
+## Unreleased
+
+* `gcb-start-here`, `gcb-group-surfaces`, `gcb-client-dashboard`, `gcb-course-structure`: on multilingual sites a post and its translations are one post; trashing, restoring or deleting any translation does the same to every language (core 2.3).
+
 ## 1.3.0
 
 * `gcb-event-templates` and `gcb-start-here`: waitlists on paid events (Join and Leave forms with **Ticket ID**, held-seat tags, the waitlist loop's **Ticket ID**), and setting up ticket products: price tiers as variations of one product, ticket types such as Regular and VIP as separate products (Events 2.2.0).

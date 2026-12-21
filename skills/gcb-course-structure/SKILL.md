@@ -29,6 +29,7 @@ Creating a Module or Lesson post itself is an ordinary post write. Then place it
 - Moving a lesson into another course needs edit rights on that course too.
 - Draft or trashed modules don't count: their lessons read as ungrouped.
 - Deleting a module never deletes its lessons.
+- On a multilingual site, trashing or deleting a course, module or lesson does the same to its translations (every language goes together); the lessons themselves are per language, their progress is shared. To remove one language only, unlink it in Polylang's Languages box first.
 
 ## Drip
 

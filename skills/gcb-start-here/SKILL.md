@@ -328,6 +328,8 @@ Always read before you write. `get-course-structure` returns current positions; 
 
 **Bricks' `postTypes` global setting gates the builder only.** It does not control whether a template renders for a post type. Adding a CPT there will not fix a rendering problem, and removing one will not cause it.
 
+**On a multilingual (Polylang) site, a post and its translations are one post.** Trashing, restoring or deleting any translation does the same to every language, whoever does it (wp-admin, a front-end Trash form, deleting a group, an ability, your own script or test cleanup). To remove one language only, unlink it in Polylang's Languages box first. Seats, attendees, progress, access, teachers, hosts and comments live on the default-language version and every translation shows them; only the lessons, sessions and text are per language. Untranslated content behaves as usual.
+
 **Abilities can be switched off.** Everything in section 6 has an individual toggle at **Grasshopper → Settings → AI**, plus a master switch. If a call comes back saying the ability is switched off for this site, that is a deliberate choice by the site owner — report it, name the screen, and do not look for another route to the same write.
 
 ---

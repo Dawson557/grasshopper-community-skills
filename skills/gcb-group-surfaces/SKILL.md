@@ -65,6 +65,7 @@ Create / Update / Delete group, **Manage group member** (invite, remove, make ad
 - **Edit page:** a Group posts loop with `gcbGroupPostsInclude` `{url_parameter:post}`, around an Update form with `gcbGpuPrefill: true` and a hidden field `{post_id}` as its Post ID. List every option the post can have in a prefilled select, or saving drops the missing ones.
 - **Featured image:** `gcbGpuImage` / `gcbGpcImage` is a File field's ID; nothing uploaded keeps the image. To let people remove it, add a Checkbox field with one option ("Remove the current photo") and put its ID in `gcbGpuImageRemove` (Update only). Ticked, the post loses its image, never the media file; an image uploaded in the same submission wins.
 - **Lists:** one Group posts loop per status (`gcbGroupPostsStatus: ["draft"]`), each row with an Edit link and a Trash form; the trash list gets a Restore form (`gcbGprPostId`). Restored posts are drafts. Posts trashed by site staff are never listed for the group.
+- **Multilingual sites:** a post and its translations are one post. The Trash form trashes every language, Restore brings every language back as drafts, and Delete group trashes the translations of the posts it trashes. The form's message says "in every language" when translations went along. To remove one language only, the site owner unlinks it in Polylang's Languages box first.
 
 ## Putting posts in order (testimonials, FAQ)
 
